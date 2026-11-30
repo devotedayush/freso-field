@@ -115,7 +115,7 @@ class Handler(SimpleHTTPRequestHandler):
         if not path.is_file() or not relative.parts or any(s.startswith(".") for s in relative.parts):
             return self.json_response(404, {"error": "missing"})
         public_dirs = {"assets", "data", "src", "vendor"}
-        if relative.as_posix() not in {"index.html", "sw.js", "package.json", "output/demo/freso-field-demo.mp4"} and relative.parts[0] not in public_dirs:
+        if relative.as_posix() not in {"index.html", "mobile-enquiry.html", "sw.js", "package.json", "output/demo/freso-field-demo.mp4"} and relative.parts[0] not in public_dirs:
             return self.json_response(404, {"error": "missing"})
         # Serve the verified canonical file, including index.html at the root.
         self.path = "/" + quote(relative.as_posix())

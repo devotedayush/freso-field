@@ -10,7 +10,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "output/demo/freso-field-demo.mp4",
-    "index.html", "sw.js", "assets/harvest.jpg", "data/markets.json",
+    "index.html", "mobile-enquiry.html", "src/mobile-enquiry.js", "sw.js", "assets/harvest.jpg", "data/markets.json",
     "src/assistant.js", "src/firebase-ai.js", "src/journal-ui.js", "src/main.js",
     "src/notebook.js", "src/planner.js", "src/style.css", "vendor/LICENSE",
     "vendor/firebase-ai.js", "vendor/firebase-app-check.js", "vendor/firebase-app.js",

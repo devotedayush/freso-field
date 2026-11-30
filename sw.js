@@ -46,6 +46,8 @@ self.addEventListener("fetch", (e) => {
   )
     return;
   if (request.mode === "navigate") {
+    // The embedded enquiry must never open the manual planner as a fallback.
+    if (new URL(request.url).pathname === new URL("mobile-enquiry.html", self.registration.scope).pathname) return;
     e.respondWith(
       fetch(request).catch(() =>
         caches.open(cacheName).then((c) => c.match(files[0])),

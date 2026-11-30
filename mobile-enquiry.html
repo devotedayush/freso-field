@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>Freso · Buyer enquiry</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <style>
+    body { background: #f7f7ef; }
+    main { max-width: 38rem; margin: 0 auto; padding: 1rem; }
+    .lot { color: #335a3b; }
+    h1 { font: 650 1.5rem/1.4 system-ui, sans-serif; margin: .25rem 0; overflow-wrap: anywhere; }
+    main > section { background: #fffef9; border: 1px solid #d5dccd; border-radius: 1rem; padding: 1.1rem; }
+    p { line-height: 1.55; }
+    #pickup { margin: .25rem 0 1rem; }
+    #state { margin: 0; }
+    progress { display: block; width: 100%; height: .4rem; margin-top: 1rem; accent-color: #335a3b; }
+    #message { display: block; width: 100%; font: inherit; line-height: 1.55; resize: vertical; margin: .5rem 0 1rem; padding: .8rem; }
+    button { min-height: 44px; }
+    #retry { margin-top: 1rem; }
+    #draft { margin-top: 1rem; }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "./vendor/firebase-app.js",
+        "firebase/ai": "./vendor/firebase-ai.js",
+        "firebase/app-check": "./vendor/firebase-app-check.js",
+        "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js": "./vendor/firebase-app.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <div class="lot" id="lot" hidden>
+      <h1 id="lot-name"></h1>
+      <p id="pickup"></p>
+    </div>
+    <section>
+      <p id="state" role="status" aria-live="polite">Opening enquiry… · पूछताछ खुल रही है…</p>
+      <progress id="progress" hidden></progress>
+      <button id="retry" type="button" class="primary" hidden></button>
+      <div id="draft" hidden>
+        <label for="message" id="message-label"></label>
+        <textarea id="message" rows="5" readonly></textarea>
+        <button id="copy" type="button" class="primary"></button>
+        <span id="copy-state" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./src/mobile-enquiry.js"></script>
+</body>
+</html>
