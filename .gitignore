@@ -12,3 +12,6 @@ local-cloud.json
 *service-account*.json
 *.pem
 *.p12
+
+output/android/*.apk
+output/android/symbols/

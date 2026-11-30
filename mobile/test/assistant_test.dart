@@ -1,0 +1,90 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:freso_field/assistant_screen.dart';
+
+void main() {
+  String output(num kg, String kgQuote, String cropQuote) =>
+      jsonEncode({'kg': kg, 'kgQuote': kgQuote, 'cropQuote': cropQuote});
+
+  test('grounds crop and quantity in Hindi and English', () {
+    final hindi = verifyHarvestReading(
+      output(275, '२७५ किलो', 'आलू'),
+      'मेरे खेत में २७५ किलो आलू तैयार हैं।',
+    );
+    expect((hindi.crop, hindi.kg), ('Potato', 275.0));
+    final english = verifyHarvestReading(
+      output(1250.5, '1,250.5 kg', 'tomatoes'),
+      'Ready for pickup: 1,250.5 kg tomatoes.',
+    );
+    expect((english.crop, english.kg), ('Tomato', 1250.5));
+  });
+
+  test('rejects invented words, weights, conflicting crops and quantities', () {
+    for (final entry in [
+      ('2 kg onion', output(4, '2 kg', 'onion')),
+      ('2 kg tamatar', output(2, '2 kg', 'tomato')),
+      ('2 kg onions + potatoes', output(2, '2 kg', 'onions')),
+      ('2 kg onion and 3 kg onion', output(2, '2 kg', 'onion')),
+      ('1,25 kg aloo', output(125, '1,25 kg', 'aloo')),
+      ('20 kg aloo', output(2, '2 kg', 'aloo')),
+      ('1/2 kg aloo', output(2, '2 kg', 'aloo')),
+    ]) {
+      expect(
+        () => verifyHarvestReading(entry.$2, entry.$1),
+        throwsFormatException,
+      );
+    }
+  });
+
+  testWidgets(
+    'applies a reviewed reading only after verified on-device source',
+    (tester) async {
+      const channel = MethodChannel('app.freso.field/assistant');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      var source = 'in_cloud';
+      messenger.setMockMethodCallHandler(
+        channel,
+        (call) async => switch (call.method) {
+          'cloudEnabled' => false,
+          'extract' => {
+            'source': source,
+            'text': output(25, '25 kg', 'onions'),
+          },
+          _ => null,
+        },
+      );
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      (String, double)? applied;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AssistantScreen(
+              crop: 'Tomato',
+              kg: 500,
+              market: 'Lucknow',
+              buyer: '',
+              onApply: (crop, kg) => applied = (crop, kg),
+            ),
+          ),
+        ),
+      );
+      await tester.enterText(find.byType(TextField), 'I have 25 kg onions');
+      await tester.tap(find.text('Read on this phone'));
+      await tester.pumpAndSettle();
+      expect(find.text('Use in sale planner'), findsNothing);
+      source = 'on_device';
+      await tester.tap(find.text('Read on this phone'));
+      await tester.pumpAndSettle();
+      final apply = find.text('Use in sale planner');
+      await tester.ensureVisible(apply);
+      expect(applied, isNull);
+      await tester.tap(apply);
+      await tester.pumpAndSettle();
+      expect(applied, ('Onion', 25.0));
+    },
+  );
+}

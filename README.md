@@ -2,7 +2,15 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-[Open the public app](https://devotedayush.github.io/freso-field/) · [Watch the 57-second demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+[Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.0/freso-field-1.0.0.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the 57-second demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+
+## Install on Android
+
+Download the signed APK above on an Android 8.0 or newer phone. Open the downloaded file and follow Android’s installer prompts. Freso Field includes Hindi and English, dated mandi prices, an offline sale calculator and a farm log stored on that phone. Uninstalling clears the log. The GitHub build opens the hosted Firebase assistant in the browser when you choose to share the crop and weight. Tap **Draft with Firebase cloud** there to generate a buyer enquiry.
+
+On supported phones, the native assistant can also request Gemini Nano 4 Fast through Firebase AI Logic. Enable AICore Developer Preview on the phone, prepare the model over Wi-Fi, and review the extracted crop and weight before applying them. The planner accepts manual entry on all supported Android versions. [Android AI setup](https://firebase.google.com/docs/ai-logic/hybrid/android/get-started) · [AICore preview setup](https://developers.google.com/ml-kit/genai/aicore-dev-preview)
+
+To develop the Android app, open `mobile/` with Flutter 3.44 and run `flutter pub get`, `flutter test` and `flutter run`. To build an update with your own signing key, set `FRESO_ANDROID_SIGNING_PROPERTIES` to an external Java properties file containing `storeFile` (absolute keystore path), `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build apk --release`. Keep the key for future updates. The Android market snapshot in `mobile/assets/markets.json` is copied from `data/markets.json`.
 
 ## Try the hybrid flow
 
