@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "app": "Freso Field 1.0.1",
+  "apkSha256": "490c236c874f102484e37531fce496348e8a323db5c6a7e8366c3dd5082ad6e6",
+  "requestedFlow": "With no active internet connection, extract one harvest note using Firebase on_device. Apply it to the planner. Reconnect and generate a Firebase in_cloud buyer enquiry for that same crop and weight without re-entry.",
+  "googleAndroidDeviceStreaming": [
+    {
+      "phone": "Google Pixel 11 Pro",
+      "apiLevel": 37,
+      "bootloader": "unlocked",
+      "verifiedBootState": "orange",
+      "aicoreVersion": "0.stub.stub_aicore_20260302.01_RC00.877448964",
+      "observation": "Stopped after the physical-device check. Freso inference was not attempted."
+    },
+    {
+      "phone": "Samsung Galaxy Z Fold8",
+      "model": "SM-F971U1",
+      "apiLevel": 37,
+      "bootloader": "locked",
+      "verifiedBootState": "green",
+      "aicoreVersion": "0.stub.oem.aicore_stub_for_android_B_RC02.728786427",
+      "entryPoint": "Freso Field > Assistant > Prepare device model",
+      "prepareMessage": "AICore could not prepare the model.",
+      "evidence": "android-1.0.1-z-fold8-nano-prepare.png"
+    }
+  ],
+  "earlierDeviceChecks": "physical-android-nano-readiness.json",
+  "earlierManualLotCloudTest": "android-1.0.1-z-flip8-hybrid-attempt.json",
+  "samsungRemoteTestLab": {
+    "phone": "Samsung Galaxy S26 Ultra",
+    "observation": "The public catalog listed one available handset. Selecting it required Samsung Developer sign-in. AICore and model availability were not verified.",
+    "catalog": "https://developer.samsung.com/remotetestlab/devices/125/galaxy-s#926"
+  },
+  "awsDeviceFarm": {
+    "phone": "Google Pixel 11 Pro",
+    "os": "Android 17",
+    "bootloader": "locked",
+    "verifiedBootState": "green",
+    "aicoreVersion": "0.release.prod_aicore_20260917.00_RC04",
+    "publicApk": "The 1.0.1 release requested PREVIEW_FAST and displayed “AICore could not prepare the model.”",
+    "stableBaseline": "A separate diagnostic build requested STABLE. The initial status was DOWNLOADABLE. After download it returned AVAILABLE with model nano-v4-full."
+  }
+}

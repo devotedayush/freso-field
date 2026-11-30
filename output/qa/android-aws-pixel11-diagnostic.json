@@ -1,0 +1,58 @@
+{
+  "dateUtc": "2026-11-30",
+  "provider": "AWS Device Farm, public physical remote access, free trial",
+  "device": {
+    "model": "Pixel 11 Pro",
+    "android": "17",
+    "bootCompleted": true,
+    "lockedBootloader": true,
+    "verifiedBoot": "green",
+    "aiCoreVersion": "0.release.prod_aicore_20260917.00_RC04",
+    "aiCoreVersionCode": 527093
+  },
+  "apk": {
+    "package": "app.freso.field.nanodiag",
+    "sha256": "f8baf5504b22b8b489e150f1679206561ea50a8a75eb1fb7507510962f6b8263",
+    "distribution": "diagnostic build"
+  },
+  "public101InitialCheck": {
+    "package": "app.freso.field",
+    "outcome": "AICore could not prepare the model with PREVIEW_FAST before preview consent"
+  },
+  "prepare": {
+    "preference": "STABLE",
+    "initialSdkStatus": "DOWNLOADABLE",
+    "downloadedOverWifi": true,
+    "finalSdkStatus": "AVAILABLE",
+    "model": "nano-v4-full"
+  },
+  "offlineExtraction": {
+    "airplaneMode": true,
+    "wifiEnabled": false,
+    "routeCheck": "ip route get 1.1.1.1 -> RTNETLINK answers: Network is unreachable",
+    "input": "I harvested 413 kg of potatoes.",
+    "crop": "Potato",
+    "weightKg": 413,
+    "source": "on_device",
+    "sdkResponseModel": "nano-v4-full",
+    "cropQuote": "potatoes",
+    "weightQuote": "413 kg",
+    "screenshot": "android-aws-pixel11-diagnostic-offline.png"
+  },
+  "planner": {
+    "appliedFromExtraction": true,
+    "appliedWhileOffline": true,
+    "crop": "Potato",
+    "weightKg": 413,
+    "screenshot": "android-aws-pixel11-diagnostic-planner.png"
+  },
+  "cloudEnquiry": {
+    "wifiRestored": true,
+    "source": "in_cloud",
+    "crop": "Potato",
+    "weightKg": 413,
+    "draft": "Hello, I have 413 kg of Potato available to sell. How much of this lot could you buy? Where and when would you like delivery?",
+    "sent": false,
+    "screenshot": "android-aws-pixel11-diagnostic-cloud.png"
+  }
+}
