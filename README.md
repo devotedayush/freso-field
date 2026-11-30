@@ -10,6 +10,8 @@ Download the signed APK above on an Android 8.0 or newer phone. Open the downloa
 
 On supported phones, open **Assistant → Prepare device model** to use Gemini Nano 4 through Firebase AI Logic. Freso checks for an installed stable Nano 4 first. If your phone supports Nano 4 through AICore Developer Preview, enable the preview, accept its terms and prepare the model over Wi-Fi. Once ready, you can read a harvest note offline. Review the extracted crop and weight before applying them. The planner accepts manual entry on all supported Android versions. [Android AI setup](https://firebase.google.com/docs/ai-logic/hybrid/android/get-started) · [AICore preview setup](https://developers.google.com/ml-kit/genai/aicore-dev-preview)
 
+On a physical Pixel 11 Pro running Android 17, Freso 1.0.2 read “I harvested 361 kg of tomatoes” in airplane mode using `nano-v4-full`. After the farmer applied the reading and reconnected, the in-app Firebase cloud enquiry used the same 361 kg lot. [Test record](output/qa/android-1.0.2-aws-pixel11-pro.json) · [Offline reading](output/qa/android-1.0.2-aws-pixel11-pro-offline.png) · [Buyer draft](output/qa/android-1.0.2-aws-pixel11-pro-cloud.png)
+
 To develop the Android app, open `mobile/` with Flutter 3.44 and run `flutter pub get`, `flutter test` and `flutter run`. To build an update with your own signing key, set `FRESO_ANDROID_SIGNING_PROPERTIES` to an external Java properties file containing `storeFile` (absolute keystore path), `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build apk --release`. Keep the key for future updates. The Android market snapshot in `mobile/assets/markets.json` is copied from `data/markets.json`.
 
 ## Try the hybrid flow
