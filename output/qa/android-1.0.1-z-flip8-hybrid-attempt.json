@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "app": {"package": "app.freso.field", "version": "1.0.1", "versionCode": 2},
+  "device": {"model": "Samsung Galaxy Z Flip8", "os": "Android 17", "physicalDevice": true},
+  "nano": {
+    "preparationTriedOnWifi": true,
+    "note": "I have 347 kg of tomatoes ready.",
+    "attempt": "Assistant > Read on this phone",
+    "network": {"airplaneModeOn": true, "wifiOn": false, "activeDefaultNetwork": "none"},
+    "observedStatus": "AICore could not prepare the model.",
+    "validatedOnDeviceInference": false,
+    "screenshot": "android-1.0.1-z-flip8-nano-offline.png"
+  },
+  "planner": {
+    "activeDefaultNetwork": "none",
+    "input": "Manual entry after the Nano attempt",
+    "lot": {"crop": "Tomato", "kg": 347},
+    "bestMandi": "Lucknow APMC",
+    "estimatedNetInr": 6081.8,
+    "screenshot": "android-1.0.1-z-flip8-manual-planner-offline.png"
+  },
+  "buyerEnquiry": {
+    "networkRestored": true,
+    "entry": "Assistant > Draft with Firebase cloud",
+    "activity": "app.freso.field/.BuyerEnquiryActivity",
+    "lot": {"crop": "Tomato", "kg": 347},
+    "source": "in_cloud",
+    "observedStatus": "Draft ready · Firebase in_cloud",
+    "draft": "Hello, I have 347 kg of Tomato available to sell. How much of this lot could you buy? Where and when would you like delivery?",
+    "copyStatus": "Copied.",
+    "systemBackReturnedToApp": true,
+    "screenshot": "android-1.0.1-z-flip8-buyer-enquiry.png"
+  },
+  "endState": {"airplaneModeOn": false, "wifiOn": true, "mobileDataOn": true, "activeDefaultNetwork": "present"}
+}

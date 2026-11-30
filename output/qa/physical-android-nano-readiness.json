@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-30",
+  "app": "Freso Field 1.0.1",
+  "apkSha256": "490c236c874f102484e37531fce496348e8a323db5c6a7e8366c3dd5082ad6e6",
+  "provider": "Android Device Streaming",
+  "nativeRequest": "Firebase AI Logic ONLY_ON_DEVICE, PREVIEW_FAST",
+  "models": [
+    {
+      "phone": "Google Pixel 10 Pro",
+      "apiLevel": 36,
+      "bootloader": "unlocked",
+      "verifiedBootState": "orange",
+      "aicoreVersion": "0.stub.stub_aicore_20250905.00_RC00.803343729",
+      "prepareResult": "AICore could not prepare the model.",
+      "observation": "Google documents that the ML Kit Prompt API requires a locked bootloader.",
+      "screenshot": "pixel-10-pro-nano-unavailable.png"
+    },
+    {
+      "phone": "Samsung Galaxy S25 Ultra",
+      "apiLevel": 36,
+      "bootloader": "locked",
+      "verifiedBootState": "green",
+      "aicoreVersion": "0.stub.oem.aicore_stub_for_android_B_RC02.728786427",
+      "prepareResult": "AICore could not prepare the model.",
+      "updateAttempt": "Android System Services and the AICore Play Store listing both requested sign-in. Google rejected the lab phone's sign-in screen before password entry.",
+      "screenshot": "galaxy-s25-ultra-nano-prepare.png"
+    },
+    {
+      "phone": "Samsung Galaxy Z Flip8",
+      "apiLevel": 37,
+      "bootloader": "locked",
+      "verifiedBootState": "green",
+      "aicoreVersion": "0.stub.oem.aicore_stub_for_android_B_RC02.728786427",
+      "prepareResult": "AICore could not prepare the model.",
+      "offlineNote": "I have 347 kg of tomatoes ready.",
+      "activeDefaultNetwork": "none",
+      "inferenceSource": null,
+      "plannerInput": "Entered manually after the offline extraction returned unavailable.",
+      "screenshot": "android-1.0.1-z-flip8-nano-offline.png"
+    }
+  ],
+  "setupReferences": [
+    "https://developers.google.com/ml-kit/genai/prompt/android/get-started#common-setup-issues",
+    "https://developers.google.com/ml-kit/genai/aicore-dev-preview"
+  ]
+}
