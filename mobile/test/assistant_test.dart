@@ -40,20 +40,26 @@ void main() {
   });
 
   testWidgets(
-    'applies a reviewed reading only after verified on-device source',
+    'applies a reviewed reading and shows the Nano 4 response model',
     (tester) async {
       const channel = MethodChannel('app.freso.field/assistant');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       var source = 'in_cloud';
+      var supportedModelAvailable = true;
       messenger.setMockMethodCallHandler(
         channel,
         (call) async => switch (call.method) {
           'cloudEnabled' => false,
-          'extract' => {
-            'source': source,
-            'text': output(25, '25 kg', 'onions'),
-          },
+          'prepare' => {'state': 'AVAILABLE', 'model': 'nano-v4-fast'},
+          'extract' =>
+            supportedModelAvailable
+                ? {
+                    'source': source,
+                    'model': 'nano-v4-full',
+                    'text': output(25, '25 kg', 'onions'),
+                  }
+                : {'state': 'UNAVAILABLE'},
           _ => null,
         },
       );
@@ -72,13 +78,29 @@ void main() {
           ),
         ),
       );
+      await tester.tap(find.text('Prepare device model'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ready on this phone · nano-v4-fast'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'I have 25 kg onions');
       await tester.tap(find.text('Read on this phone'));
       await tester.pumpAndSettle();
       expect(find.text('Use in sale planner'), findsNothing);
       source = 'on_device';
+      supportedModelAvailable = false;
       await tester.tap(find.text('Read on this phone'));
       await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Gemini Nano 4 is unavailable'),
+        findsOneWidget,
+      );
+      expect(find.text('Use in sale planner'), findsNothing);
+      supportedModelAvailable = true;
+      await tester.tap(find.text('Read on this phone'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Firebase on_device · nano-v4-full'),
+        findsOneWidget,
+      );
       final apply = find.text('Use in sale planner');
       await tester.ensureVisible(apply);
       expect(applied, isNull);

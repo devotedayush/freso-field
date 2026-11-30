@@ -7,6 +7,7 @@ import com.google.firebase.ai.FirebaseAI
 import com.google.firebase.ai.InferenceMode
 import com.google.firebase.ai.InferenceSource
 import com.google.firebase.ai.OnDeviceConfig
+import com.google.firebase.ai.OnDeviceExtension
 import com.google.firebase.ai.OnDeviceModelOption
 import com.google.firebase.ai.OnDeviceModelStatus
 import com.google.firebase.ai.type.GenerativeBackend
@@ -35,18 +36,35 @@ class MainActivity : FlutterActivity() {
         FirebaseApp.getApps(this).firstOrNull { it.name == name }
             ?: FirebaseApp.initializeApp(applicationContext, options, name)
 
-    private val localModel by lazy {
-        // ONLY_ON_DEVICE resolves to the SDK's local provider. These identifiers don't
-        // belong to a remote app. The harvest note never reaches a cloud-capable model.
+    private val localAi by lazy {
+        // These identifiers belong only to the device runtime.
         val localApp = appFor("freso-device", FirebaseOptions.Builder()
             .setProjectId("freso-local-only").setApplicationId("freso-local-only")
             .setApiKey("local-only").build())
-        FirebaseAI.getInstance(localApp, GenerativeBackend.googleAI()).generativeModel(
-            modelName = cloudModelName,
-            onDeviceConfig = OnDeviceConfig(mode = InferenceMode.ONLY_ON_DEVICE,
-                modelOption = OnDeviceModelOption.PREVIEW_FAST, maxOutputTokens = 160,
-                temperature = 0.1f, enableThinking = false)
-        )
+        FirebaseAI.getInstance(localApp, GenerativeBackend.googleAI())
+    }
+
+    private fun localModel(option: OnDeviceModelOption) = localAi.generativeModel(
+        modelName = cloudModelName,
+        onDeviceConfig = OnDeviceConfig(mode = InferenceMode.ONLY_ON_DEVICE,
+            modelOption = option, maxOutputTokens = 160, temperature = 0.1f, enableThinking = false)
+    )
+
+    private val stableModel by lazy { localModel(OnDeviceModelOption.STABLE) }
+    private val previewModel by lazy { localModel(OnDeviceModelOption.PREVIEW_FAST) }
+    private val nano4Names = setOf("nano-v4", "nano-v4-fast", "nano-v4-full")
+
+    private fun localModels() = sequence {
+        tryLocal { stableModel }?.let { yield(OnDeviceModelOption.STABLE to it) }
+        tryLocal { previewModel }?.let { yield(OnDeviceModelOption.PREVIEW_FAST to it) }
+    }
+
+    private inline fun <T> tryLocal(action: () -> T): T? = try {
+        action()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
     }
 
     private val cloudModel by lazy {
@@ -83,33 +101,66 @@ class MainActivity : FlutterActivity() {
             }
     }
 
+    private suspend fun nano4Name(extension: OnDeviceExtension): String? =
+        tryLocal { extension.getModelName() }?.takeIf { it in nano4Names }
+
+    private suspend fun prepareAvailable(extension: OnDeviceExtension): Map<String, String>? {
+        val name = nano4Name(extension) ?: return null
+        tryLocal { extension.warmUp() } ?: return null
+        return mapOf("state" to "AVAILABLE", "model" to name)
+    }
+
     private suspend fun prepare(): Map<String, String> {
-        val extension = localModel.onDeviceExtension ?: return mapOf("state" to "UNAVAILABLE")
-        var status = extension.checkStatus()
-        if (status == OnDeviceModelStatus.DOWNLOADABLE) {
-            extension.download().collect { if (it is DownloadStatus.DownloadFailed) throw it.exception }
-            status = extension.checkStatus()
+        var downloading = false
+        val downloads = mutableListOf<Pair<OnDeviceModelOption, OnDeviceExtension>>()
+        for ((option, model) in localModels()) {
+            val extension = model.onDeviceExtension ?: continue
+            when (tryLocal { extension.checkStatus() }) {
+                OnDeviceModelStatus.AVAILABLE -> prepareAvailable(extension)?.let { return it }
+                OnDeviceModelStatus.DOWNLOADABLE -> downloads.add(option to extension)
+                OnDeviceModelStatus.DOWNLOADING -> downloading = true
+                else -> Unit
+            }
         }
-        if (status == OnDeviceModelStatus.AVAILABLE) {
-            extension.warmUp()
-            return mapOf("state" to "AVAILABLE", "model" to extension.getModelName())
+        // Check both installed models before starting a download. The stable category
+        // can select an earlier Nano version, so require its identity before downloading.
+        for ((option, extension) in downloads) {
+            val reportedName = tryLocal { extension.getModelName() }?.takeIf { it.isNotBlank() }
+            if (reportedName !in nano4Names &&
+                (option == OnDeviceModelOption.STABLE || reportedName != null)) continue
+
+            tryLocal {
+                extension.download().collect { if (it is DownloadStatus.DownloadFailed) throw it.exception }
+            } ?: continue
+            when (tryLocal { extension.checkStatus() }) {
+                OnDeviceModelStatus.AVAILABLE -> prepareAvailable(extension)?.let { return it }
+                OnDeviceModelStatus.DOWNLOADING -> downloading = true
+                else -> Unit
+            }
         }
-        return mapOf("state" to status.toString())
+        return mapOf("state" to if (downloading) "DOWNLOADING" else "UNAVAILABLE")
     }
 
     private suspend fun extract(call: MethodCall): Map<String, String> {
         val note = call.argument<String>("note").orEmpty()
         require(note.isNotBlank() && note.length <= 1200)
-        val extension = checkNotNull(localModel.onDeviceExtension)
-        if (extension.checkStatus() != OnDeviceModelStatus.AVAILABLE) return mapOf("state" to "UNAVAILABLE")
-        val response = localModel.generateContent(
-            "Read this farmer's harvest note. Return JSON only with kg (number), kgQuote " +
+        val prompt = "Read this farmer's harvest note. Return JSON only with kg (number), kgQuote " +
             "(exact original weight, digits and unit), cropQuote (exact crop word from note). " +
             "Preserve Hindi spelling in quotes. Example: For 40 kg aloo return " +
             "{\"kg\":40,\"kgQuote\":\"40 kg\",\"cropQuote\":\"aloo\"}. " +
-            "If ambiguous return {}. Harvest note: " + JSONObject.quote(note))
-        check(response.inferenceSource == InferenceSource.ON_DEVICE)
-        return mapOf("text" to response.text.orEmpty(), "source" to "on_device")
+            "If ambiguous return {}. Harvest note: " + JSONObject.quote(note)
+        for ((_, model) in localModels()) {
+            val extension = model.onDeviceExtension ?: continue
+            if (tryLocal { extension.checkStatus() } != OnDeviceModelStatus.AVAILABLE ||
+                nano4Name(extension) == null) continue
+
+            val response = tryLocal { model.generateContent(prompt) } ?: continue
+            val responseModel = response.modelVersion ?: continue
+            if (response.inferenceSource == InferenceSource.ON_DEVICE && responseModel in nano4Names) {
+                return mapOf("text" to response.text.orEmpty(), "source" to "on_device", "model" to responseModel)
+            }
+        }
+        return mapOf("state" to "UNAVAILABLE")
     }
 
     private fun lot(call: MethodCall): Pair<String, Double> {

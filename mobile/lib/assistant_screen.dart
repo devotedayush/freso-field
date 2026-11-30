@@ -195,6 +195,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
         if (_note.text.trim() == note) {
           setState(() {
             _reading = checked;
+            _modelName = response['model'] as String?;
             _deviceStatus = 'review';
           });
         }
@@ -282,17 +283,19 @@ class _AssistantScreenState extends State<AssistantScreen> {
       'AICore is downloading the model. Check again after it finishes.',
       'AICore मॉडल डाउनलोड कर रहा है। पूरा होने पर फिर जाँचें।',
     ),
-    'review' => t(
-      'Check the words from your note · Firebase on_device',
-      'अपने नोट के शब्द जाँचें · Firebase on_device',
-    ),
+    'review' =>
+      t(
+            'Check the words from your note · Firebase on_device',
+            'अपने नोट के शब्द जाँचें · Firebase on_device',
+          ) +
+          (_modelName == null ? '' : ' · $_modelName'),
     'invalid' => t(
       'Write one crop and one weight in digits with kg or किलो. The reading could not be verified.',
       'अंकों में एक फसल और वजन लिखें, साथ में kg या किलो जोड़ें। नोट की पुष्टि नहीं हुई।',
     ),
     'UNAVAILABLE' || 'unavailable' || 'DOWNLOADABLE' => t(
-      'AICore could not prepare the model. On a supported phone, enable AICore Developer Preview, accept its terms and try again on Wi-Fi. You can enter this lot in Sale.',
-      'मॉडल तैयार नहीं हुआ। समर्थित फ़ोन पर AICore Developer Preview चालू करें, शर्तें स्वीकार करें और वाई-फ़ाई पर फिर कोशिश करें। खेप बिक्री में भी भर सकते हैं।',
+      'Gemini Nano 4 is unavailable. On a supported phone, try again on Wi-Fi or enable AICore Developer Preview. You can enter this lot in Sale.',
+      'Gemini Nano 4 उपलब्ध नहीं है। समर्थित फ़ोन पर वाई-फ़ाई से फिर कोशिश करें या AICore Developer Preview चालू करें। खेप बिक्री में भी भर सकते हैं।',
     ),
     _ => null,
   };
