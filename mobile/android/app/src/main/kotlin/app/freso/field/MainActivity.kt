@@ -122,13 +122,19 @@ class MainActivity : FlutterActivity() {
                 else -> Unit
             }
         }
-        // Check both installed models before starting a download. The stable category
-        // can select an earlier Nano version, so require its identity before downloading.
-        for ((option, extension) in downloads) {
+        // AICore can report DOWNLOADABLE before it can report the model name.
+        // Prefer known Nano 4 downloads, then unnamed preview, then unnamed stable.
+        val eligibleDownloads = downloads.mapNotNull { (option, extension) ->
             val reportedName = tryLocal { extension.getModelName() }?.takeIf { it.isNotBlank() }
-            if (reportedName !in nano4Names &&
-                (option == OnDeviceModelOption.STABLE || reportedName != null)) continue
-
+            when {
+                reportedName in nano4Names -> 0 to extension
+                reportedName != null -> null
+                option == OnDeviceModelOption.PREVIEW_FAST -> 1 to extension
+                else -> 2 to extension
+            }
+        }.sortedBy { it.first }
+        for ((priority, extension) in eligibleDownloads) {
+            if (priority > 0 && downloading) break
             tryLocal {
                 extension.download().collect { if (it is DownloadStatus.DownloadFailed) throw it.exception }
             } ?: continue
