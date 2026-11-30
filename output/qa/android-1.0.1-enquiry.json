@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-30",
+  "version": "1.0.1",
+  "versionCode": 2,
+  "package": "app.freso.field",
+  "installedBaseApkSha256": "490c236c874f102484e37531fce496348e8a323db5c6a7e8366c3dd5082ad6e6",
+  "device": {
+    "os": "Android 15",
+    "api": 35,
+    "image": "Google APIs arm64-v8a",
+    "webView": "com.google.android.webview 124.0.6367.219",
+    "physicalDevice": false
+  },
+  "upgrade": {
+    "from": "1.0.0 release (code 1)",
+    "path": "1.0.0 to 1.0.1 candidate, then replacement with final signed 1.0.1",
+    "keptHindiAndHarvest": true,
+    "savedPlot": "Demo test field",
+    "crop": "Potato",
+    "kg": 327
+  },
+  "live": {
+    "entry": "Flutter Assistant > Draft with Firebase cloud",
+    "page": "https://devotedayush.github.io/freso-field/mobile-enquiry.html",
+    "language": "hi",
+    "displayedLot": "327 किलो आलू",
+    "farmGateOffer": false,
+    "generatingText": "Firebase खरीदार के लिए संदेश तैयार कर रहा है…",
+    "replyStatus": "ड्राफ्ट तैयार है · Firebase in_cloud",
+    "replyText": "नमस्ते, मेरे पास 327 किलो आलू बिक्री के लिए है। आप प्रति किलो क्या भाव दे सकते हैं? आप इस खेप में से कितनी मात्रा खरीद सकते हैं?",
+    "generationAndReplyActivity": "app.freso.field/.BuyerEnquiryActivity",
+    "activitySampling": {
+      "directOpen": {
+        "sampleCount": 67,
+        "durationSeconds": 16.94,
+        "activitiesInOrder": [
+          "app.freso.field/.MainActivity",
+          "app.freso.field/.BuyerEnquiryActivity"
+        ]
+      },
+      "offlineRetry": {
+        "sampleCount": 67,
+        "durationSeconds": 16.95,
+        "activitiesInOrder": [
+          "app.freso.field/.BuyerEnquiryActivity"
+        ]
+      }
+    },
+    "clipboard": {
+      "status": "कॉपी हुआ।",
+      "pasteIntoFlutterFieldEqualsReply": true
+    },
+    "hardwareBackReturnedTo": "app.freso.field/.MainActivity",
+    "inAppBackReturnedTo": "app.freso.field/.MainActivity"
+  },
+  "offline": {
+    "activeDefaultNetwork": "none",
+    "cachedPageDisplayed": "आप ऑफ़लाइन हैं। संदेश बनाने के लिए इंटरनेट से जुड़ें।",
+    "retryAfterReconnectProducedLiveReply": true
+  },
+  "screenshots": [
+    "android-1.0.1-enquiry-generating-hi.png",
+    "android-1.0.1-enquiry-offline-hi.png",
+    "android-1.0.1-enquiry-ready-hi.png"
+  ]
+}

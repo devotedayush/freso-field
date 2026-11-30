@@ -2,11 +2,11 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-[Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.0/freso-field-1.0.0.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the 57-second demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+[Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.1/freso-field-1.0.1.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the 57-second demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
 
 ## Install on Android
 
-Download the signed APK above on an Android 8.0 or newer phone. Open the downloaded file and follow Android’s installer prompts. Freso Field includes Hindi and English, dated mandi prices, an offline sale calculator and a farm log stored on that phone. Uninstalling clears the log. The GitHub build opens the hosted Firebase assistant in the browser when you choose to share the crop and weight. Tap **Draft with Firebase cloud** there to generate a buyer enquiry.
+Download the signed APK above on an Android 8.0 or newer phone. Open the downloaded file and follow Android’s installer prompts. Freso Field includes Hindi and English, dated mandi prices, an offline sale calculator and a farm log stored on that phone. To update from 1.0.0, install the new APK over the existing app to keep your farm log. Uninstalling clears the log. To contact a buyer, open **Assistant** and tap **Draft with Firebase cloud** while connected. Freso opens its enquiry screen inside the app and uses the selected crop, weight and whether you entered a pickup offer to draft questions. Copy the enquiry in English or Hindi, then use Back to return to your lot. Your plot name, notes and buyer price stay on the phone.
 
 On supported phones, the native assistant can also request Gemini Nano 4 Fast through Firebase AI Logic. Enable AICore Developer Preview on the phone, prepare the model over Wi-Fi, and review the extracted crop and weight before applying them. The planner accepts manual entry on all supported Android versions. [Android AI setup](https://firebase.google.com/docs/ai-logic/hybrid/android/get-started) · [AICore preview setup](https://developers.google.com/ml-kit/genai/aicore-dev-preview)
 
