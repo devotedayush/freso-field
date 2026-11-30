@@ -2,7 +2,7 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-[Watch the hackathon demo](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo-v2-landscape.mp4) · [Try the same 384 kg harvest](https://devotedayush.github.io/freso-field/?example=tomato384) · [Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the web demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+[Watch the 1:44 hackathon demo on YouTube](https://www.youtube.com/watch?v=aHWfMcoZVrU) · [Download the demo](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo-v2-landscape.mp4) · [Try the same 384 kg harvest](https://devotedayush.github.io/freso-field/?example=tomato384) · [Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the web demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
 
 ## The decision before the trip
 

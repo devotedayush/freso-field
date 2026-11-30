@@ -10,7 +10,7 @@ An estimated **292 million people worked in Indian agriculture in 2023–24**. O
 
 ## What happens in the field
 
-On a physical Pixel 11 Pro, we switched on airplane mode and confirmed the phone had no internet route. We typed one harvest note. Through Firebase AI Logic, Gemini Nano 4 read **384 kg of tomatoes** offline. Freso showed the exact words behind the reading. A tap put the checked crop and weight into the sale planner. [Watch the Android demo](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo-v2-landscape.mp4)
+On a physical Pixel 11 Pro, we switched on airplane mode and confirmed the phone had no internet route. We typed one harvest note. Through Firebase AI Logic, Gemini Nano 4 read **384 kg of tomatoes** offline. Freso showed the exact words behind the reading. A tap put the checked crop and weight into the sale planner. [Watch the Android demo](https://www.youtube.com/watch?v=aHWfMcoZVrU)
 
 The planner compared wholesale reports for the same date and grade. For this load, after 3% expected loss and the example transport costs, **Lucknow came to ₹6,799.60 and Barabanki to ₹3,374.80**. That gives the farmer a number to take back to the buyer. At ₹17/kg for the entire load, farm pickup comes in ₹271.60 below the better trip. At ₹18/kg it comes in ₹112.40 above it. Change the offer or the trip costs and see the estimate change yourself. [Try the recorded harvest](https://devotedayush.github.io/freso-field/?example=tomato384) · [Government price data](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity)
 
