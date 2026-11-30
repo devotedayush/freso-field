@@ -1,7 +1,7 @@
 name: freso_field
 description: Offline harvest journal and mandi sale planner for farmers.
 publish_to: none
-version: 1.0.1+2
+version: 1.0.2+3
 environment:
   sdk: ^3.12.0
 dependencies:
