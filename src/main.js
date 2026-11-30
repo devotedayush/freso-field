@@ -64,8 +64,20 @@ function fixedLabels() {
   connectivity();
 }
 function route() {
-  const name = ["plan", "farm", "assistant"].includes(location.hash.slice(1))
-    ? location.hash.slice(1)
+  const [viewName, params] = location.hash.slice(1).split("?", 2);
+  if (viewName === "assistant" && params && group && ai) {
+    const lot = new URLSearchParams(params);
+    const crop = lot.get("crop");
+    const kg = Number(lot.get("kg"));
+    if (Object.hasOwn(cropMap, crop) && Number.isFinite(kg) && kg > 0 && kg <= 1e8) {
+      checkCrop(crop);
+      $("kg").value = kg;
+      calculate();
+    }
+    history.replaceState(null, "", "#assistant");
+  }
+  const name = ["plan", "farm", "assistant"].includes(viewName)
+    ? viewName
     : "plan";
   for (const view of document.querySelectorAll(".view"))
     view.hidden = view.id !== name;

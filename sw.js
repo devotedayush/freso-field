@@ -1,6 +1,6 @@
 const prefix =
   "freso-field-" + encodeURIComponent(self.registration.scope) + "-";
-const cacheName = prefix + "v1";
+const cacheName = prefix + "v2";
 const files = [
   "index.html",
   "src/main.js",
