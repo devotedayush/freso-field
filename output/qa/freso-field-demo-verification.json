@@ -1,0 +1,31 @@
+{
+  "capture": "Freso Field in Chrome 158.0.8127.88. Offline mode was emulated in Chrome for the recording tab.",
+  "offlineHarvest": {
+    "online": false,
+    "source": "Review before applying · Firebase on_device",
+    "result": "Potato · 275 kg\n\n“आलू” · “275 किलो”\nUse in planner"
+  },
+  "httpRequestsDuringOfflineHarvest": [],
+  "offlineComparison": {
+    "online": false,
+    "weight": "275",
+    "crop": "Potato · Other variety · FAQ · 28 Nov 2026",
+    "winner": "Farm-gate buyer · highest estimated net",
+    "bars": "Farm-gate buyer\n₹3,850\nBarabanki APMC\n₹1,006.10\nSafdarganj APMC\n₹950.50",
+    "net": "₹3,850",
+    "threshold": "A buyer collecting the entire lot at your farm would need to offer at least ₹3.66/kg to match the best mandi after costs."
+  },
+  "onlineBuyerEnquiry": {
+    "online": true,
+    "source": "Draft ready · Firebase in_cloud",
+    "message": "Hello, I have 275 kg of Potato available to sell. What price per kg can you offer? How much of this lot could you buy?"
+  },
+  "editing": "The Firebase Cloud scene was recorded in a second tab using the saved comparison for the same 275 kg potato lot.",
+  "export": {
+    "durationSeconds": 57.173,
+    "resolution": "1920×1080",
+    "framesPerSecond": 24,
+    "videoCodec": "H.264",
+    "audioCodec": "AAC"
+  }
+}
