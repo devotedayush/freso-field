@@ -2,7 +2,7 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-[Open the public app](https://devotedayush.github.io/freso-field/)
+[Open the public app](https://devotedayush.github.io/freso-field/) · [Watch the 57-second demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
 
 ## Try the hybrid flow
 
