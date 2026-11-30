@@ -228,6 +228,21 @@ h3 {
   font-size: 12px;
   margin-top: 10px;
 }
+.pickup-result,
+.example-notice {
+  color: #234a35;
+  background: #edf3e6;
+  border-radius: 5px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.pickup-result {
+  margin: 6px 0 0;
+}
+.example-notice a {
+  white-space: nowrap;
+}
 .barrow {
   display: grid;
   grid-template-columns: minmax(65px, 1fr) 1fr minmax(65px, auto);

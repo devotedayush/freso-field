@@ -29,6 +29,7 @@ const dateLabel = (d) =>
   }).format(new Date(d + "T00:00:00Z"));
 const today = () => new Date(Date.now() + 19800000).toISOString().slice(0, 10);
 const store = "freso-sale-input-v1";
+const tomatoExample = new URLSearchParams(location.search).get("example") === "tomato384";
 let lang = localStorage.getItem("freso-language") === "hi" ? "hi" : "en",
   data,
   groups = [],
@@ -40,7 +41,7 @@ let lang = localStorage.getItem("freso-language") === "hi" ? "hi" : "en",
 let selectedPlot = "",
   draft = {};
 try {
-  draft = JSON.parse(localStorage.getItem(store) || "{}") || {};
+  if (!tomatoExample) draft = JSON.parse(localStorage.getItem(store) || "{}") || {};
 } catch {}
 function status(msg) {
   $("saveStatus").textContent = msg;
@@ -76,7 +77,7 @@ function route() {
     }
     history.replaceState(null, "", "#assistant");
   }
-  const name = ["plan", "farm", "assistant"].includes(viewName)
+  const name = ["plan", "farm", "assistant"].includes(viewName) && !(tomatoExample && viewName === "farm")
     ? viewName
     : "plan";
   for (const view of document.querySelectorAll(".view"))
@@ -207,6 +208,28 @@ function context() {
     sourceUrl: data.sourceUrl,
   };
 }
+function pickupSummary({ market, marketNet, minimumPerKg, pickupNet, difference }) {
+  if (pickupNet === null) {
+    if (marketNet < 0) return str(
+      `Even ₹0/kg for farm pickup leaves you better off than ${market}, where the estimated net is ${money(marketNet)}.`,
+      `${market} की अनुमानित शुद्ध रकम ${money(marketNet)} है। खेत से उठान पर ₹0/किलो भी इससे बेहतर है।`,
+    );
+    return str(
+      `For pickup of the whole lot, ask at least ${money(minimumPerKg)}/kg to match or beat ${market} after costs (${money(marketNet)}).`,
+      `पूरी खेप खेत से उठाने पर कम से कम ${money(minimumPerKg)}/किलो माँगें। इससे ${market} की खर्च के बाद की रकम (${money(marketNet)}) या उससे अधिक मिलेगी।`,
+    );
+  }
+  const net = money(pickupNet);
+  if (difference === 0) return str(
+    `Estimated farm pickup is ${net}. That matches ${market} after costs.`,
+    `खेत से उठान पर अनुमानित रकम ${net} है। खर्च के बाद ${market} से भी इतनी ही रकम मिलेगी।`,
+  );
+  const delta = money(Math.abs(difference));
+  return str(
+    `Estimated farm pickup is ${net}. That’s ${delta} ${difference > 0 ? "more" : "less"} than ${market} after costs.`,
+    `खेत से उठान पर अनुमानित रकम ${net} है। खर्च के बाद ${market} की तुलना में ${delta} ${difference > 0 ? "ज़्यादा" : "कम"}।`,
+  );
+}
 function calculate() {
   const destination = $("breakdown");
   destination.replaceChildren();
@@ -217,6 +240,8 @@ function calculate() {
   try {
     if (!$("pickup").value)
       throw Error(str("Choose a pickup date.", "उठान की तारीख चुनें।"));
+    if ($("buyer").validity.badInput)
+      throw Error("Enter a valid buyer offer per kg of zero or more.");
     result = compare({
       harvestKg: $("kg").value,
       markets: options.map((o) => ({
@@ -273,17 +298,7 @@ function calculate() {
         ". Confirm the rate before travelling.",
         ". यात्रा से पहले भाव की पुष्टि करें।",
       );
-    const threshold =
-      Math.max(
-        ...result.options.filter((o) => o.type === "market").map((o) => o.net),
-      ) / Number($("kg").value);
-    $("threshold").textContent =
-      str(
-        "A buyer collecting the entire lot at your farm would need to offer at least ",
-        "यदि खरीदार खेत से पूरी खेप उठाए तो सबसे अच्छी मंडी जितनी रकम पाने के लिए कम से कम ",
-      ) +
-      money(Math.max(0, Math.ceil(threshold * 100 - 0.0000001) / 100)) +
-      str("/kg to match the best mandi after costs.", "/किलो चाहिए।");
+    $("threshold").textContent = pickupSummary(result.pickupComparison);
   } catch (e) {
     result = null;
     $("netvalue").textContent = "—";
@@ -303,6 +318,7 @@ function calculate() {
     };
     $("basis").textContent =
       lang === "hi" ? hindiErrors[e.message] || e.message : e.message;
+    $("threshold").textContent = $("basis").textContent;
   }
   $("save").disabled = !result;
   $("lot").disabled = !result;
@@ -329,10 +345,11 @@ function calculate() {
     routes: options,
     plotId: selectedPlot,
   };
-  localStorage.setItem(store, JSON.stringify(draft));
+  if (!tomatoExample) localStorage.setItem(store, JSON.stringify(draft));
   ai?.refresh();
 }
 async function plots() {
+  if (tomatoExample) return;
   const state = await openNotebook(),
     sel = $("plot");
   sel.replaceChildren(new Option(str("Choose a plot", "खेत चुनें"), ""));
@@ -405,14 +422,21 @@ async function refreshRates() {
 }
 async function boot() {
   fixedLabels();
-  const response = await fetch("./data/markets.json");
+  const response = await fetch(tomatoExample ? "./data/tomato384.json" : "./data/markets.json");
   if (!response.ok) throw Error("Market snapshot unavailable.");
   data = await response.json();
   bundledGroups=groupsFor(data); groups=[...bundledGroups];
-  try{const cached=JSON.parse(localStorage.getItem(localPricesKey));const newer=recentGroups(cached);if(newer.length)mergeSnapshot(newer);}catch{}
-  const localRates = ["localhost", "127.0.0.1"].includes(location.hostname);
+  if (tomatoExample) {
+    draft = { kg: "384", pickup: "2026-11-30" };
+    $("exampleNotice").hidden = false;
+    $("saveControls").hidden = true;
+    document.querySelector('nav a[href="#farm"]').href = "./#farm";
+  } else {
+    try{const cached=JSON.parse(localStorage.getItem(localPricesKey));const newer=recentGroups(cached);if(newer.length)mergeSnapshot(newer);}catch{}
+  }
+  const localRates = !tomatoExample && ["localhost", "127.0.0.1"].includes(location.hostname);
   $("refreshRates").hidden = !localRates;
-  $("hostedRates").hidden = localRates;
+  $("hostedRates").hidden = localRates || tomatoExample;
   if (localRates) $("refreshRates").onclick = refreshRates;
   group =
     groups.find((g) => g.key === draft.group) ??
@@ -432,7 +456,7 @@ async function boot() {
     selectedPlot = $("plot").value;
     calculate();
   };
-  journal = mountJournal({
+  if (!tomatoExample) journal = mountJournal({
     root: $("journal"),
     getLang: () => lang,
     onChange: plots,
@@ -548,13 +572,13 @@ async function boot() {
   };
   $("lang").onclick = async () => {
     lang = lang === "en" ? "hi" : "en";
-    localStorage.setItem("freso-language", lang);
+    if (!tomatoExample) localStorage.setItem("freso-language", lang);
     fixedLabels();
     cropChoices();
     renderRoutes();
     calculate();
     await plots();
-    journal.refresh();
+    journal?.refresh();
     ai.refresh();
   };
   calculate();

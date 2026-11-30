@@ -1,0 +1,38 @@
+{
+  "sourceName": "AGMARKNET via Open Government Data Platform India",
+  "sourceUrl": "https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity",
+  "resourceId": "35985678-0d79-46b4-9ed6-6f13308a1d24",
+  "sourceLicense": "Government Open Data License – India",
+  "sourceLicenseUrl": "https://data.gov.in/Godl",
+  "asOf": "2026-11-28",
+  "coverage": "Barabanki and Lucknow APMCs, Uttar Pradesh. Prices are reported wholesale observations in rupees per 100 kg.",
+  "selection": "One price range per date, crop, market, variety and grade. Groups with conflicting published ranges are omitted.",
+  "rows": [
+    {
+      "state": "Uttar Pradesh",
+      "district": "Barabanki",
+      "market": "Barabanki APMC",
+      "crop": "Tomato",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-11-28",
+      "min": 1000,
+      "modal": 1000,
+      "max": 1000,
+      "unit": "INR/quintal"
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "market": "Lucknow APMC",
+      "crop": "Tomato",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-11-28",
+      "min": 2000,
+      "modal": 2000,
+      "max": 2000,
+      "unit": "INR/quintal"
+    }
+  ]
+}

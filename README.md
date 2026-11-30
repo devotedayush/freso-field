@@ -2,7 +2,11 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-[Watch the Android harvest demo](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo.mp4) · [Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the web demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+[Watch the hackathon demo](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo-v2-landscape.mp4) · [Try the same 384 kg harvest](https://devotedayush.github.io/freso-field/?example=tomato384) · [Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the web demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+
+## The decision before the trip
+
+For the 384 kg tomato harvest in our Android recording, Freso estimated ₹6,799.60 after the trip to Lucknow and ₹3,374.80 after the trip to Barabanki. The two markets reported different prices for the same crop and grade on 28 November 2026. The example assumes 3% unsold, no commission, and transport of ₹650 and ₹350 respectively. At those figures, a buyer collecting the entire load at the farm would need to offer **₹17.71/kg** to match the better trip. Try ₹17/kg and then ₹18/kg in the web example to see the choice change. [Project story and sources](output/submission/freso-v2-story.md)
 
 ## Install on Android
 

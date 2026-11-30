@@ -1,6 +1,6 @@
 const prefix =
   "freso-field-" + encodeURIComponent(self.registration.scope) + "-";
-const cacheName = prefix + "v2";
+const cacheName = prefix + "v3";
 const files = [
   "index.html",
   "src/main.js",
@@ -10,6 +10,7 @@ const files = [
   "src/assistant.js",
   "assets/harvest.jpg",
   "data/markets.json",
+  "data/tomato384.json",
   "src/style.css",
   "src/firebase-ai.js",
   "vendor/firebase-ai.js",

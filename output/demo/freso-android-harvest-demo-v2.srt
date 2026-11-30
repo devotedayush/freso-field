@@ -1,0 +1,83 @@
+1
+00:00:00,200 --> 00:00:03,650
+You have 384 kilos of tomatoes to sell.
+
+2
+00:00:04,300 --> 00:00:06,720
+Which market leaves you more after the trip?
+
+3
+00:00:07,250 --> 00:00:10,030
+In 2023–24,
+
+4
+00:00:10,120 --> 00:00:14,750
+an estimated 292 million people worked in Indian agriculture.
+
+5
+00:00:15,850 --> 00:00:17,950
+In one Uttar Pradesh district,
+
+6
+00:00:18,040 --> 00:00:22,240
+six in ten farmers surveyed got crop prices from traders or middlemen.
+
+7
+00:00:22,750 --> 00:00:26,080
+We prepared Gemini Nano on this phone before heading out.
+
+8
+00:00:26,810 --> 00:00:29,600
+Now, airplane mode is on and Wi-Fi is off.
+
+9
+00:00:30,960 --> 00:00:33,580
+The farmer types one harvest note.
+
+10
+00:00:33,860 --> 00:00:37,760
+“I harvested 384 kilos of tomatoes this morning.”
+
+11
+00:00:39,850 --> 00:00:41,840
+Offline, Nano finds the crop and weight,
+
+12
+00:00:41,850 --> 00:00:44,040
+and shows the exact words it used.
+
+13
+00:00:46,740 --> 00:00:48,330
+The farmer checks both details
+
+14
+00:00:48,360 --> 00:00:51,220
+and taps to put the lot into the sale planner.
+
+15
+00:00:51,620 --> 00:00:55,400
+Using reported prices, transport costs and expected losses,
+
+16
+00:00:55,460 --> 00:00:59,150
+Freso estimates about ₹6,800 at Lucknow.
+
+17
+00:00:59,280 --> 00:01:03,360
+That’s about ₹3,400 more than the other market for this one load.
+
+18
+00:01:07,880 --> 00:01:10,700
+Back online, the farmer opens the buyer enquiry.
+
+19
+00:01:13,200 --> 00:01:17,000
+Gemini uses the confirmed lot to draft a message through Firebase.
+
+20
+00:01:17,850 --> 00:01:21,550
+How much will the buyer take, and where and when should it be delivered?
+
+21
+00:01:26,750 --> 00:01:30,210
+Now the farmer can check the terms before loading a single crate.

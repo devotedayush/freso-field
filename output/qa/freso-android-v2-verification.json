@@ -1,0 +1,126 @@
+{
+  "sourceRecording": "physical-android-freso-1.0.2-raw.mp4",
+  "additionalLandscapeCapture": "web-offer-v2/chrome-384-pickup.webm",
+  "device": "Physical Pixel 11 Pro · Android 17 · Freso Field 1.0.2",
+  "outputs": [
+    {
+      "version": "landscape",
+      "path": "output/demo/freso-android-harvest-demo-v2-landscape.mp4",
+      "sha256": "13a62b2e9a544eae2a5fd40bc31ccc02a800bc61f5725a0a55addb0aeb948630",
+      "durationSeconds": 104.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frames": 3120,
+      "audioDecodedSha256": "8336a8dea8a1cba6772b8ed4760c3bea5f2d48b8e2c05ea23ff696fe121eaa87",
+      "first90SecAudioSha256": "8a4aac68438293cd3592ad955448d83b7e2ef28a2dba7cc9bbf56ba5cba0aef8",
+      "subtitles": "English mov_text",
+      "fullDecodePassed": true
+    },
+    {
+      "version": "portrait",
+      "path": "output/demo/freso-android-harvest-demo-v2.mp4",
+      "sha256": "7357995643c5eb75fe2a2b5402ebe5bdade3b41a028590844b133186300f8d4a",
+      "durationSeconds": 92.0,
+      "width": 1080,
+      "height": 2410,
+      "fps": 30,
+      "frames": 2760,
+      "audioDecodedSha256": "ab01637edc5bf32f76c483890fcd0e6902e29e34d969f367e87f4bbf1cdbd10f",
+      "first90SecAudioSha256": "8a4aac68438293cd3592ad955448d83b7e2ef28a2dba7cc9bbf56ba5cba0aef8",
+      "subtitles": "English mov_text",
+      "fullDecodePassed": true
+    },
+    {
+      "version": "portrait-srt",
+      "sha256": "a2dc2110fdbbec1a735c9e2ac679c65830670eedf9907bd8db1acc36cefb9c2a",
+      "cues": 21
+    },
+    {
+      "version": "landscape-srt",
+      "sha256": "cd477e288063b53ee6bf75d3f8022b0d6c8f32cbc9df1a21d890bd7efb59014e",
+      "cues": 24
+    }
+  ],
+  "frameReview": [
+    "output/qa/freso-android-v2-landscape-contact.jpg",
+    "output/qa/freso-android-v2-portrait-contact.jpg"
+  ],
+  "tapEdits": [
+    {
+      "at": 1.6772727272727228,
+      "x": 321,
+      "y": 1700,
+      "label": "Opening replay: Tap Use in sale planner",
+      "sourceAt": 35.05,
+      "estimated": true
+    },
+    {
+      "at": 27.561221779548475,
+      "x": 159,
+      "y": 1366,
+      "label": "Tap Airplane mode on",
+      "sourceAt": 2.915,
+      "estimated": false
+    },
+    {
+      "at": 32.74231527093596,
+      "x": 510,
+      "y": 965,
+      "label": "Tap blank harvest note",
+      "sourceAt": 14.117,
+      "estimated": false
+    },
+    {
+      "at": 40.055092024539874,
+      "x": 346,
+      "y": 1227,
+      "label": "Tap Read on this phone",
+      "sourceAt": 23.654,
+      "estimated": false
+    },
+    {
+      "at": 49.91951219512195,
+      "x": 321,
+      "y": 1700,
+      "label": "Tap Use in sale planner",
+      "sourceAt": 35.05,
+      "estimated": true
+    },
+    {
+      "at": 66.87172881355932,
+      "x": 159,
+      "y": 1366,
+      "label": "Tap Airplane mode off",
+      "sourceAt": 46.372,
+      "estimated": false
+    },
+    {
+      "at": 71.2429906542056,
+      "x": 900,
+      "y": 2242,
+      "label": "Tap Assistant tab",
+      "sourceAt": 65.564,
+      "estimated": false
+    },
+    {
+      "at": 75.98177083333333,
+      "x": 394,
+      "y": 1932,
+      "label": "Tap Draft with Firebase cloud",
+      "sourceAt": 68.55,
+      "estimated": false
+    }
+  ],
+  "originalRecordingReference": "android-1.0.2-physical-demo-recording.json",
+  "captions": "Landscape includes burned-in captions. Both files also include selectable captions.",
+  "workflow": "Opening replays planner handoff, followed by sample-size context and the chronological offline-to-online run. Landscape adds a separate, illustrative web planner example at 92s.",
+  "saleExample": {
+    "crop": "Tomato",
+    "kg": 384,
+    "date": "2026-11-28",
+    "lucknowEstimatedNetINR": 6799.6,
+    "barabankiEstimatedNetINR": 3374.8,
+    "estimatedDifferenceINR": 3424.8
+  }
+}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { compare, estimate, selectComparableGroups } from '../src/planner.js';
 
 const asOf = '2026-11-30';
@@ -33,6 +34,32 @@ test('farm pickup pays for the whole harvest and can set the threshold for trave
   assert.equal(result.breakEven.alternativeId, 'farmgate');
   assert.equal(plan({ farmgatePrice: ' ' }).options.length, 2);
   assert.equal(plan({ farmgatePrice: 0 }).options.length, 3);
+});
+
+test('the 384 kg tomato example compares pickup against the better dated mandi', () => {
+  const snapshot = JSON.parse(readFileSync(new URL('../data/tomato384.json', import.meta.url)));
+  const markets = snapshot.rows.map(row => ({
+    quote: { ...row, pricePerQuintal: row.modal },
+    transport: row.market === 'Lucknow APMC' ? 650 : 350,
+    lossPct: 3,
+  }));
+  const comparePickup = farmgatePrice => compare({ harvestKg: 384, markets, farmgatePrice, asOf }).pickupComparison;
+  const basis = { market: 'Lucknow APMC', marketNet: 6799.60, minimumPerKg: 17.71 };
+  assert.deepEqual(comparePickup(''), { ...basis, pickupNet: null, difference: null });
+  assert.deepEqual(comparePickup(18), { ...basis, pickupNet: 6912, difference: 112.4 });
+  assert.deepEqual(comparePickup(17), { ...basis, pickupNet: 6528, difference: -271.6 });
+  assert.deepEqual(comparePickup(0), { ...basis, pickupNet: 0, difference: -6799.6 });
+  assert.throws(() => comparePickup(-1));
+});
+
+test('pickup comparisons distinguish a tie from avoided losses', () => {
+  const tied = plan({ farmgatePrice: 22.82 }).pickupComparison;
+  assert.equal(tied.pickupNet, 11410);
+  assert.equal(tied.difference, 0);
+  const loss = plan({ harvestKg: 1, farmgatePrice: 0 }).pickupComparison;
+  assert.ok(loss.marketNet < 0);
+  assert.equal(loss.minimumPerKg, 0);
+  assert.equal(loss.difference, -loss.marketNet);
 });
 
 test('ties disclose both winners and the zero advantage', () => {

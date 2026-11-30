@@ -18,6 +18,16 @@ PROJECT = "/__freso/project"
 ATTEST = "/__freso/attest"
 REFRESH = "/__freso/market-refresh"
 PUBLIC_FIELDS = ("projectId", "appId", "apiKey")
+PUBLIC_DEMOS = {
+    "freso-field-demo.mp4",
+    "freso-android-harvest-demo.mp4",
+    "freso-android-harvest-demo-landscape.mp4",
+    "freso-android-harvest-demo.srt",
+    "freso-android-harvest-demo-v2.mp4",
+    "freso-android-harvest-demo-v2-landscape.mp4",
+    "freso-android-harvest-demo-v2.srt",
+    "freso-android-harvest-demo-v2-landscape.srt",
+}
 
 
 def read_config(path):
@@ -115,7 +125,8 @@ class Handler(SimpleHTTPRequestHandler):
         if not path.is_file() or not relative.parts or any(s.startswith(".") for s in relative.parts):
             return self.json_response(404, {"error": "missing"})
         public_dirs = {"assets", "data", "src", "vendor"}
-        if relative.as_posix() not in {"index.html", "mobile-enquiry.html", "sw.js", "package.json", "output/demo/freso-field-demo.mp4"} and relative.parts[0] not in public_dirs:
+        is_demo = relative.parent == Path("output/demo") and relative.name in PUBLIC_DEMOS
+        if not is_demo and relative.as_posix() not in {"index.html", "mobile-enquiry.html", "sw.js", "package.json"} and relative.parts[0] not in public_dirs:
             return self.json_response(404, {"error": "missing"})
         # Serve the verified canonical file, including index.html at the root.
         self.path = "/" + quote(relative.as_posix())

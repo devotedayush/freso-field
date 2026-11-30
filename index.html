@@ -65,6 +65,10 @@
             aria-label="Ripening tomatoes on the vine"
           ></div>
         </div>
+        <p id="exampleNotice" class="example-notice" hidden>
+          <span data-en="384 kg tomato example. Try ₹17/kg, then ₹18/kg for pickup. Changes last only on this page." data-hi="384 किलो टमाटर का उदाहरण। खेत से उठान के लिए पहले ₹17/किलो, फिर ₹18/किलो भरें। बदलाव सिर्फ़ इस पेज पर रहेंगे।"></span>
+          <a href="./" data-en="Open my planner" data-hi="मेरी योजना खोलें"></a>
+        </p>
         <div class="workspace">
           <section class="card inputs">
             <div class="sectionhead">
@@ -111,8 +115,10 @@
                 type="number"
                 step="any"
                 min="0"
+                aria-describedby="threshold"
                 placeholder="₹ / kg"
             /></label>
+            <p id="threshold" class="pickup-result" role="status" aria-atomic="true"></p>
             <p
               class="sub"
               data-en="Starting weight and trip costs are editable examples. Enter the figures for your own lot."
@@ -162,7 +168,6 @@
         <section class="card breakdown">
           <h2 data-en="How the options compare" data-hi="रकम की तुलना"></h2>
           <div id="breakdown"></div>
-          <p id="threshold" class="muted"></p>
           <details>
             <summary
               data-en="Market prices and sources"
@@ -173,7 +178,7 @@
             <p id="rateStatus" role="status"></p>
             <p id="hostedRates" class="muted" hidden data-en="This site uses the dated official mandi prices shown above. To check for newer reports, use the local Freso app." data-hi="यह साइट ऊपर दिखाए गए दिनांकित सरकारी मंडी भाव इस्तेमाल करती है। नई रिपोर्ट देखने के लिए स्थानीय Freso ऐप इस्तेमाल करें।"></p>
           </details>
-          <div class="save">
+          <div class="save" id="saveControls">
             <label
               ><span
                 data-en="Save this plan to a plot"
@@ -212,7 +217,7 @@
       <p role="alert" id="problem"></p>
     </main>
     <footer class="wrap">
-      <a href="./output/demo/freso-android-harvest-demo.mp4" data-en="Watch the Android demo" data-hi="ऐंड्रॉयड डेमो देखें"></a>
+      <a href="./output/demo/freso-android-harvest-demo-v2.mp4" data-en="Watch the Android demo" data-hi="ऐंड्रॉयड डेमो देखें"></a>
       <a href="./output/demo/freso-field-demo.mp4" data-en="Watch the web demo" data-hi="वेब डेमो देखें"></a>
       <a href="https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk" data-en="Download Android app" data-hi="ऐंड्रॉयड ऐप डाउनलोड करें"></a>
       <span>Freso</span

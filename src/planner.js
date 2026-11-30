@@ -161,8 +161,17 @@ export function compare({ harvestKg, markets, farmgatePrice, asOf = indiaToday()
   if (!optional(farmgatePrice)) options.push(farmgateOption(kg, farmgatePrice));
   options.sort((a, b) => b.net - a.net);
   const [best, next] = options;
+  const bestMarket = options.find(option => option.type === 'market');
+  const pickup = options.find(option => option.type === 'farmgate');
   return {
     options, best, winners: options.filter(option => option.net === best.net),
+    pickupComparison: {
+      market: bestMarket.label,
+      marketNet: bestMarket.net,
+      minimumPerKg: Math.max(0, Math.ceil(bestMarket.net / kg * 100 - 1e-8) / 100),
+      pickupNet: pickup?.net ?? null,
+      difference: pickup ? amount(pickup.net - bestMarket.net) : null
+    },
     advantage: amount(best.net - next.net), breakEven: breakEvenPrice(options), ...age
   };
 }
