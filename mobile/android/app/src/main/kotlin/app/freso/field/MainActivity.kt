@@ -1,7 +1,5 @@
 package app.freso.field
 
-import android.content.Intent
-import android.net.Uri
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.ai.DownloadStatus
@@ -73,7 +71,7 @@ class MainActivity : FlutterActivity() {
                             "prepare" -> reply.success(prepare())
                             "extract" -> reply.success(extract(call))
                             "buyerDraft" -> reply.success(buyerDraft(call))
-                            "openHosted" -> { openHosted(call); reply.success(null) }
+                            "openBuyerEnquiry" -> { openBuyerEnquiry(call); reply.success(null) }
                             else -> reply.notImplemented()
                         }
                     } catch (cancelled: CancellationException) {
@@ -135,11 +133,11 @@ class MainActivity : FlutterActivity() {
         return mapOf("text" to response.text.orEmpty(), "source" to "in_cloud")
     }
 
-    private fun openHosted(call: MethodCall) {
+    private fun openBuyerEnquiry(call: MethodCall) {
         val (crop, kg) = lot(call)
-        val fragment = "assistant?crop=${Uri.encode(crop)}&kg=${Uri.encode(kg.toString())}"
-        val uri = Uri.parse("https://devotedayush.github.io/freso-field/#$fragment")
-        startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE))
+        val pickup = requireNotNull(call.argument<Boolean>("pickup"))
+        val lang = requireNotNull(call.argument<String>("lang"))
+        startActivity(BuyerEnquiryActivity.intentFor(this, crop, kg, pickup, lang))
     }
 
     override fun onDestroy() {

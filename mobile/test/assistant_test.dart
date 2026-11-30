@@ -87,4 +87,51 @@ void main() {
       expect(applied, ('Onion', 25.0));
     },
   );
+  testWidgets(
+    'asks for a cloud draft once, sending only the confirmed lot and preferences',
+    (tester) async {
+      const channel = MethodChannel('app.freso.field/assistant');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final requests = <MethodCall>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'cloudEnabled') return false;
+        requests.add(call);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AssistantScreen(
+              crop: 'Potato',
+              kg: 250.5,
+              buyer: '19.25',
+              market: 'Selected private label',
+              hindi: true,
+              onApply: (_, _) {},
+            ),
+          ),
+        ),
+      );
+      await tester.enterText(find.byType(TextField), 'Private harvest note');
+      expect(requests, isEmpty);
+      final draft = find.text('Firebase क्लाउड से ड्राफ्ट बनाएँ');
+      await tester.ensureVisible(draft);
+      await tester.tap(draft);
+      await tester.pumpAndSettle();
+      expect(requests, hasLength(1));
+      expect(requests.single.method, 'openBuyerEnquiry');
+      expect(requests.single.arguments, {
+        'crop': 'Potato',
+        'kg': 250.5,
+        'pickup': true,
+        'lang': 'hi',
+      });
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        'Private harvest note',
+      );
+    },
+  );
 }

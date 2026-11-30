@@ -148,7 +148,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
       final enabled = await _channel.invokeMethod<bool>('cloudEnabled');
       if (mounted) setState(() => _nativeCloud = enabled == true);
     } on Exception {
-      /* The hosted assistant is available on Android. */
+      /* The signed APK uses the embedded enquiry page by default. */
     }
   }
 
@@ -210,7 +210,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
     }
   }
 
-  Future<void> _cloud(bool hosted) async {
+  Future<void> _cloud({required bool embedded}) async {
     final crop = widget.crop,
         kg = widget.kg,
         market = widget.market,
@@ -227,10 +227,12 @@ class _AssistantScreenState extends State<AssistantScreen> {
         'market': market,
         'pickup': buyer.isNotEmpty,
       };
-      if (hosted) {
-        await _channel.invokeMethod<void>('openHosted', {
+      if (embedded) {
+        await _channel.invokeMethod<void>('openBuyerEnquiry', {
           'crop': crop,
           'kg': kg,
+          'pickup': buyer.isNotEmpty,
+          'lang': widget.hindi ? 'hi' : 'en',
         });
         return;
       }
@@ -259,7 +261,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
         });
       }
     } on Exception {
-      if (mounted) setState(() => _cloudStatus = hosted ? 'browser' : 'failed');
+      if (mounted) {
+        setState(() => _cloudStatus = embedded ? 'openFailed' : 'failed');
+      }
     } finally {
       if (mounted) setState(() => _workingCloud = false);
     }
@@ -324,7 +328,8 @@ class _AssistantScreenState extends State<AssistantScreen> {
     final validLot =
         _aliases.containsKey(widget.crop) &&
         widget.kg.isFinite &&
-        widget.kg > 0;
+        widget.kg > 0 &&
+        widget.kg <= 9007199254740991;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
       children: [
@@ -401,40 +406,46 @@ class _AssistantScreenState extends State<AssistantScreen> {
                     'Firebase आपकी खेप और मंडी के आधार पर सवाल तैयार करता है। कटाई का नोट फ़ोन पर रहता है।',
                   )
                 : t(
-                    'Open your crop and weight in the web assistant. There, tap “Draft with Firebase cloud” to prepare buyer questions.',
-                    'फसल और वजन वेब सहायक में खोलें। वहाँ “Firebase क्लाउड से ड्राफ्ट बनाएँ” दबाएँ।',
+                    'Firebase uses your crop, weight and whether you have a pickup offer to draft questions in this app. Your harvest note stays on this phone.',
+                    'Firebase आपकी फसल, वजन और उठान का प्रस्ताव है या नहीं, इसके आधार पर इसी ऐप में सवाल बनाता है। कटाई का नोट फ़ोन पर रहता है।',
                   ),
           ),
-          if (_nativeCloud)
-            FilledButton.icon(
+          FilledButton.icon(
+            onPressed: !validLot || _workingCloud
+                ? null
+                : () => _cloud(embedded: !_nativeCloud),
+            icon: const Icon(Icons.cloud_outlined),
+            label: Text(
+              t(
+                'Draft with Firebase cloud',
+                'Firebase क्लाउड से ड्राफ्ट बनाएँ',
+              ),
+            ),
+          ),
+          if (_nativeCloud && _cloudStatus == 'failed')
+            OutlinedButton.icon(
               onPressed: !validLot || _workingCloud
                   ? null
-                  : () => _cloud(false),
-              icon: const Icon(Icons.cloud_outlined),
+                  : () => _cloud(embedded: true),
+              icon: const Icon(Icons.chat_bubble_outline),
               label: Text(
                 t(
-                  'Draft with Firebase cloud',
-                  'Firebase क्लाउड से ड्राफ्ट बनाएँ',
+                  'Retry in the in-app assistant',
+                  'ऐप के सहायक में फिर कोशिश करें',
                 ),
               ),
             ),
-          if (!_nativeCloud || _cloudStatus == 'failed')
-            OutlinedButton.icon(
-              onPressed: !validLot || _workingCloud ? null : () => _cloud(true),
-              icon: const Icon(Icons.open_in_browser_outlined),
-              label: Text(t('Open web assistant', 'वेब सहायक खोलें')),
-            ),
           if (_workingCloud) const LinearProgressIndicator(),
-          if (_cloudStatus == 'failed' || _cloudStatus == 'browser')
+          if (_cloudStatus == 'failed' || _cloudStatus == 'openFailed')
             Text(
-              _cloudStatus == 'browser'
+              _cloudStatus == 'openFailed'
                   ? t(
-                      'A browser could not open the assistant.',
-                      'ब्राउज़र में सहायक नहीं खुल सका।',
+                      'Couldn’t open the buyer enquiry. Try again.',
+                      'खरीदार से पूछताछ खुल नहीं सकी। फिर कोशिश करें।',
                     )
                   : t(
-                      'Native cloud draft unavailable. Try again or use the web assistant.',
-                      'क्लाउड ड्राफ्ट नहीं बन पाया। फिर कोशिश करें या वेब सहायक खोलें।',
+                      'Couldn’t generate the enquiry. Check your connection and try again.',
+                      'पूछताछ तैयार नहीं हो सकी। इंटरनेट जाँचें और फिर कोशिश करें।',
                     ),
             ),
           if (_questionIds != null) ...[
