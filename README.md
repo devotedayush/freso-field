@@ -2,9 +2,11 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-[Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the 57-second demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
+[Watch the Android harvest demo](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo.mp4) · [Download the Android APK](https://github.com/devotedayush/freso-field/releases/download/android-v1.0.2/freso-field-1.0.2.apk) · [Open the public web app](https://devotedayush.github.io/freso-field/) · [Watch the web demo](https://devotedayush.github.io/freso-field/output/demo/freso-field-demo.mp4)
 
 ## Install on Android
+
+The [Android walkthrough](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo.mp4) follows one harvest on a physical Pixel 11 Pro. Watch the farmer enter 384 kg of tomatoes in airplane mode, apply Nano’s reading to the planner, reconnect and draft the buyer enquiry from that lot. A [widescreen version](https://devotedayush.github.io/freso-field/output/demo/freso-android-harvest-demo-landscape.mp4) enlarges each tap for presentations.
 
 Download the signed APK above on an Android 8.0 or newer phone. Open the downloaded file and follow Android’s installer prompts. Freso Field includes Hindi and English, dated mandi prices, an offline sale calculator and a farm log stored on that phone. To update from 1.0.0 or 1.0.1, install the new APK over the existing app to keep your farm log. Uninstalling clears the log. To contact a buyer, open **Assistant** and tap **Draft with Firebase cloud** while connected. Freso opens its enquiry screen inside the app and uses the selected crop, weight and whether you entered a pickup offer to draft questions. Copy the enquiry in English or Hindi, then use Back to return to your lot. Your plot name, notes and buyer price stay on the phone.
 

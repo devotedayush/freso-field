@@ -362,6 +362,7 @@ td {
 }
 footer {
   border-top: 1px solid var(--line);
+  flex-wrap: wrap;
   min-height: 72px;
   margin-top: 36px !important;
   font-size: 13px;

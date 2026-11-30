@@ -1,0 +1,186 @@
+{
+  "device": {
+    "model": "Pixel 11 Pro",
+    "android": "17",
+    "provider": "AWS Device Farm physical device",
+    "bootCompleted": true,
+    "lockedBootloader": true,
+    "verifiedBoot": "green"
+  },
+  "apk": {
+    "versionName": "1.0.2",
+    "package": "app.freso.field",
+    "installedBaseApkSha256": "8ad2223a3b19716c1b525a09724b7ba4d00967512403efa1e8efeacac7cca42b"
+  },
+  "video": {
+    "file": "../recordings/physical-android-freso-1.0.2-raw.mp4",
+    "durationSec": 107.563067,
+    "geometryPx": [
+      1080,
+      2410
+    ],
+    "codec": "H.264",
+    "frameRateMode": "variable",
+    "videoFrames": 2387,
+    "byteCount": 10083719,
+    "sha256": "1a68e1b27f345b1abf6b331a4332a760a9e8996b7da3c9e1960f4ee8a2c83d91",
+    "deviceToHostHashMatched": true,
+    "capture": "One unedited native Android ADB screenrecord followed by adb pull",
+    "audioRecorded": false,
+    "androidShowTouchesEnabled": true,
+    "hostProcessStartUtc": "2026-11-30T17:39:20.580047+00:00",
+    "nativeTouchAndTransitionPts": "../recordings/physical-android-freso-1.0.2-taps.json"
+  },
+  "validatedNativeFramePtsSeconds": {
+    "initialBlankAssistantWithReadyModel": 0.0,
+    "offlineModeTap": 2.915,
+    "offlineResultReadableBy": 24.5,
+    "firstPlannerFrame": 35.79,
+    "airplaneOffTap": 46.372,
+    "cloudButtonTap": 68.55,
+    "cloudDraftReadableBy": 72.0,
+    "cloudDraftStillReadableAt": 83.0
+  },
+  "connectivity": {
+    "offline": {
+      "airplaneMode": true,
+      "wifiEnabled": false,
+      "publicRoute": "Network is unreachable before input and before Use in sale planner"
+    },
+    "reconnect": {
+      "airplaneMode": false,
+      "wifiEnabled": true,
+      "publicRoute": "Present via wlan0 before cloud draft"
+    }
+  },
+  "lot": {
+    "note": "I harvested 384 kg of tomatoes this morning.",
+    "crop": "Tomato",
+    "weightKg": 384,
+    "localSource": "on_device",
+    "localModel": "nano-v4-full",
+    "plannerAppliedWhileOffline": true,
+    "remoteSource": "in_cloud",
+    "cloudDraft": "Hello, I have 384 kg of Tomato available to sell. How much of this lot could you buy? Where and when would you like delivery?",
+    "sent": false
+  },
+  "hostTimeline": [
+    {
+      "event": "open Android Quick Settings",
+      "secondsAfterProcessStart": 4.007
+    },
+    {
+      "event": "tap Airplane mode on",
+      "secondsAfterProcessStart": 5.619
+    },
+    {
+      "event": "verified offline",
+      "secondsAfterProcessStart": 10.673,
+      "airplaneMode": true,
+      "wifiEnabled": false,
+      "routeCheck": "Network is unreachable"
+    },
+    {
+      "event": "return to Assistant while offline",
+      "secondsAfterProcessStart": 15.029
+    },
+    {
+      "event": "enter one harvest note",
+      "secondsAfterProcessStart": 18.067,
+      "note": "I harvested 384 kg of tomatoes this morning."
+    },
+    {
+      "event": "tap Read on this phone",
+      "secondsAfterProcessStart": 26.362
+    },
+    {
+      "event": "verified extracted lot interface",
+      "secondsAfterProcessStart": 33.702,
+      "crop": "Tomato",
+      "weightKg": 384
+    },
+    {
+      "event": "tap Use in sale planner",
+      "secondsAfterProcessStart": 37.761
+    },
+    {
+      "event": "verified planner while offline",
+      "secondsAfterProcessStart": 43.863,
+      "crop": "Tomato",
+      "weightKg": 384
+    },
+    {
+      "event": "open Android Quick Settings to reconnect",
+      "secondsAfterProcessStart": 47.631
+    },
+    {
+      "event": "tap Airplane mode off",
+      "secondsAfterProcessStart": 49.101
+    },
+    {
+      "event": "verified restored Wi-Fi route",
+      "secondsAfterProcessStart": 63.643,
+      "airplaneMode": false,
+      "wifiEnabled": true,
+      "routeCheck": "Public IPv4 route present on wlan0"
+    },
+    {
+      "event": "return to Assistant after reconnecting",
+      "secondsAfterProcessStart": 68.292
+    },
+    {
+      "event": "tap Draft with Firebase cloud",
+      "secondsAfterProcessStart": 71.174
+    },
+    {
+      "event": "verified Firebase in_cloud draft",
+      "secondsAfterProcessStart": 81.432,
+      "crop": "Tomato",
+      "weightKg": 384,
+      "draft": "Hello, I have 384 kg of Tomato available to sell. How much of this lot could you buy? Where and when would you like delivery?"
+    },
+    {
+      "event": "full cloud draft hold complete",
+      "secondsAfterProcessStart": 89.157
+    }
+  ],
+  "providerClose": {
+    "status": "COMPLETED",
+    "result": "PASSED",
+    "reportedDeviceMinutes": {
+      "total": 8.49,
+      "metered": 8.11,
+      "unmetered": 0.0
+    },
+    "freeTrialMinutesBefore": 980.78,
+    "freeTrialMinutesAfter": 972.68
+  },
+  "publishedEdit": {
+    "durationSeconds": 57.2,
+    "narration": "ElevenLabs, Gaurav, Indian English",
+    "source": "Edited from the single native recording above. The raw file and tap map are retained in the local recording archive.",
+    "verifiedTouchActions": [
+      "Enable airplane mode",
+      "Focus harvest note",
+      "Read on this phone",
+      "Use in sale planner",
+      "Disable airplane mode",
+      "Open Assistant",
+      "Draft with Firebase cloud"
+    ],
+    "outputs": [
+      {
+        "file": "../demo/freso-android-harvest-demo-landscape.mp4",
+        "sha256": "3c8d028abd76c881931e9226798d6aa5f0e3d634fba22096da9b25f3dd341a66"
+      },
+      {
+        "file": "../demo/freso-android-harvest-demo.mp4",
+        "sha256": "aecb29a497a466a1652c2c2820f75b13381caf9633ed542d6348771092d096f9"
+      },
+      {
+        "file": "../demo/freso-android-harvest-demo.srt",
+        "sha256": "918ec0bc0c0ddd1bc125d8c97b6b3adc4609b9b6d1d0b4afd1060442ce2c22b9"
+      }
+    ]
+  }
+}

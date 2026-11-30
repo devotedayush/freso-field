@@ -1,0 +1,59 @@
+1
+00:00:00,120 --> 00:00:01,270
+A farmer should be able to
+
+2
+00:00:01,270 --> 00:00:03,320
+record a harvest right in the field,
+
+3
+00:00:03,380 --> 00:00:04,700
+even when there’s no signal.
+
+4
+00:00:04,780 --> 00:00:07,380
+In Freso, Gemini Nano is ready
+on the phone.
+
+5
+00:00:08,040 --> 00:00:10,720
+Let’s switch on airplane mode
+and turn Wi-Fi off.
+
+6
+00:00:14,550 --> 00:00:16,300
+The farmer enters one note.
+
+7
+00:00:16,570 --> 00:00:20,210
+“I harvested 384 kilos of tomatoes
+this morning.”
+
+8
+00:00:22,280 --> 00:00:24,610
+Gemini Nano reads the note on the phone.
+
+9
+00:00:25,000 --> 00:00:27,840
+Freso shows the exact words it used
+for the crop and weight.
+
+10
+00:00:30,130 --> 00:00:34,110
+One tap puts those same 384 kilos
+into the sale planner.
+
+11
+00:00:41,720 --> 00:00:44,940
+Back online, the farmer opens
+the buyer enquiry in Freso.
+
+12
+00:00:47,420 --> 00:00:49,970
+Firebase drafts a message
+for the same harvest.
+
+13
+00:00:50,470 --> 00:00:53,610
+The farmer can review and copy it
+without entering the lot again.

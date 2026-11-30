@@ -10,6 +10,9 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "output/demo/freso-field-demo.mp4",
+    "output/demo/freso-android-harvest-demo.mp4",
+    "output/demo/freso-android-harvest-demo-landscape.mp4",
+    "output/demo/freso-android-harvest-demo.srt",
     "index.html", "mobile-enquiry.html", "src/mobile-enquiry.js", "sw.js", "assets/harvest.jpg", "data/markets.json",
     "src/assistant.js", "src/firebase-ai.js", "src/journal-ui.js", "src/main.js",
     "src/notebook.js", "src/planner.js", "src/style.css", "vendor/LICENSE",
