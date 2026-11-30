@@ -1,0 +1,10 @@
+{
+  "name": "freso-field",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -B scripts/serve_local.py --port 4179",
+    "test": "node --test tests/*.test.js && python3 -B -m unittest discover -s tests -p \"test_*.py\""
+  }
+}

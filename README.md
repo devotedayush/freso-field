@@ -1,0 +1,33 @@
+# Freso Field
+
+An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
+
+## Open the app
+
+Run `npm start` (or `python3 -B scripts/serve_local.py`) from this folder and open [Freso Field](http://127.0.0.1:4179/). Python 3 serves the app. The browser SDK, market data, and illustration photo are included. No dependency install is required. Keep the same browser profile and URL to recover your farm log. On macOS, the accompanying `Open Freso.command` launcher opens a dedicated Chrome profile. On a new machine, enable the organizer’s Nano 4 flags and download the model before disconnecting.
+
+## Try one sale
+
+1. Choose tomato, 500 kg, Barabanki APMC and Lucknow APMC. The starting trip costs and 3% loss are editable examples.
+2. With the 28 November 2026 snapshot, the reported modal prices were ₹1,000 and ₹2,000 per quintal, respectively. After 3% loss, 485 kg remain for sale. At Lucknow, 485 × ₹20 minus ₹650 freight gives estimated net receipts of ₹9,050 before any commission. Enter actual freight, loss and commission for each option. Production costs are outside this calculation.
+3. Enter a buyer's offer of ₹19/kg for pickup of the entire lot. The estimate becomes ₹9,500 at the farm. The app also gives the per-kg pickup price needed to match the best mandi.
+4. Preview a lot card, optionally add a village, packing note and your own asking price, then copy it into a message. The card omits cost assumptions. Nothing is sent automatically.
+5. In **Farm log**, add a plot with a supported crop. Record a harvest and open it in the planner. Save the comparison to that plot to review later. Plot, task and harvest records stay in browser storage. Clearing site data removes them.
+
+## Market data
+
+The included snapshot has 31 reported modal prices across tomato, onion and potato. Comparisons use the same reporting date, crop, state, variety, grade and units (100 kg per quintal). Reports with conflicting market values are omitted. A reported wholesale rate is a historical reference; a buyer confirms the price and demand. The app labels the observation date and flags rates older than seven days.
+
+Open **Market prices and sources → Check for newer mandi prices** in the local app to retrieve the most recent comparable reporting day. If a selected market has no newer quote, its original dated comparison stays available. The refreshed dataset is stored on this device for offline use. Use `python3 scripts/refresh_markets.py YYYY-MM-DD` to fetch a different published reporting day. The script validates rows and replaces the snapshot atomically. Reload online to refresh the browser’s cached copy. Market observations are from the Directorate of Marketing and Inspection, Department of Agriculture and Farmers Welfare (2024), *Variety-wise Daily Market Prices Data of Commodity*, Open Government Data Platform India. The bundled observations are dated 28/11/2026 and reproduced under the Government Open Data License – India. [Official dataset](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity) · [Government Open Data License India](https://data.gov.in/Godl)
+
+## Firebase hybrid flow
+
+**On device.** In a supported desktop Chrome installation with the [hackathon’s Nano 4 configuration](https://firebasehybridaihackathon.devpost.com/resources), use **AI assistant → Prepare device model** while connected. After the app and model are cached, disconnect and enter a note such as “मेरे खेत में २७५ किलो आलू तैयार हैं।” Freso requests Firebase device-only inference and validates that both the crop and quantity appear in the original note. Select **Use in planner** to apply the draft. The app supports kg notes for tomato, onion and potato in English, Hindi and Hinglish. Mobile browsers can use the planner and journal independently of model support. [Firebase hybrid web setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started)
+
+**In the cloud.** Configure a Firebase web app with AI Logic using the Gemini Developer API and App Check. The Mac launcher loads the dedicated project configuration from outside the workspace. Its localhost service exchanges the registered debug token for a short-lived attestation and keeps the long-lived token off the page. For your own localhost project, create `~/.config/freso-field/local-cloud.json` with mode `0600`. Use a JSON object with `firebaseConfig` (the web app’s `apiKey`, `projectId`, and `appId`), `debugAppCheck` (your registered debug token), and optional `cloudModel`. Keep this file outside the repository. The UI also supports manual configuration; hosted builds use an appropriate reCAPTCHA Enterprise site key. On an explicit request the cloud model chooses buyer questions from a bounded catalog using the current pricing scenario. Freso supplies the confirmed crop and quantity and renders the enquiry in the selected language. The model cannot invent a purchase commitment. The UI shows the source reported by Firebase. [Firebase App Check](https://firebase.google.com/docs/ai-logic/app-check)
+
+## Verification and licensing
+
+Run `npm test` with Node 22+. Tests cover price normalization, matching comparable observations, cost calculations and ties, harvest evidence, private-field filtering, farm logs and saved plans. The QA directory contains real Chrome offline inference evidence and desktop/mobile screenshots. The configured Spark project was also tested through the buyer enquiry UI with App Check and gemini-3.5-flash-lite; see output/qa/cloud.json. A live price refresh returned 10 official observations for 29 November 2026 and retained the farmer’s original comparison when a selected market was absent. The application uses the MIT license. The official Firebase 13.4.0 browser modules have their own license in `vendor/LICENSE`. The adapter was adapted from the earlier, local Relief Desk prototype. The market dataset, farm workflows and UI are specific to Freso.
+
+[Harvest photograph by Oli Bekh](https://unsplash.com/photos/tomatoes-growing-on-garden-vines-2hJc1QeEFSs) · [Unsplash license](https://unsplash.com/license)

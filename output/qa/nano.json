@@ -1,0 +1,124 @@
+{
+  "recordedAt": "2026-11-30T10:27:05.184Z",
+  "chromeVersion": "158.0.8127.88",
+  "chromeBroker": {
+    "gemma4_component": [
+      "2026.11.3.1140",
+      "Ready",
+      "100%",
+      "None"
+    ],
+    "prompt_api_gemma4": [
+      "Available"
+    ],
+    "Performance Class": [
+      "High"
+    ]
+  },
+  "mode": "ONLY_ON_DEVICE",
+  "entryPoint": "Freso Field assistant → Read harvest note → Use in planner",
+  "inputs": "QA examples",
+  "examples": [
+    {
+      "language": "English",
+      "note": "Our family harvested 475 kg of tomatoes at the east plot this morning.",
+      "crop": "Tomato",
+      "kg": 475,
+      "cropQuote": "tomatoes",
+      "kgQuote": "475 kg",
+      "elapsedMs": 4842,
+      "status": "Review before applying · Firebase on_device",
+      "reviewText": "Tomato · 475 kg",
+      "reviewQuotes": "“tomatoes” · “475 kg”",
+      "plannerWeightKg": 475,
+      "plannerCropGrade": "Tomato · Other variety · FAQ"
+    },
+    {
+      "language": "Hindi",
+      "note": "मेरे खेत में २७५ किलो आलू तैयार हैं।",
+      "crop": "Potato",
+      "kg": 275,
+      "cropQuote": "आलू",
+      "kgQuote": "२७५ किलो",
+      "elapsedMs": 1456,
+      "status": "Review before applying · Firebase on_device",
+      "reviewText": "Potato · 275 kg",
+      "reviewQuotes": "“आलू” · “२७५ किलो”",
+      "plannerWeightKg": 275,
+      "plannerCropGrade": "Potato · Other variety · FAQ"
+    },
+    {
+      "language": "Hinglish",
+      "note": "Mere khet mein 380 kg pyaaz taiyar hai.",
+      "crop": "Onion",
+      "kg": 380,
+      "cropQuote": "pyaaz",
+      "kgQuote": "380 kg",
+      "elapsedMs": 1302,
+      "status": "Review before applying · Firebase on_device",
+      "reviewText": "Onion · 380 kg",
+      "reviewQuotes": "“pyaaz” · “380 kg”",
+      "plannerWeightKg": 380,
+      "plannerCropGrade": "Onion · Other variety · FAQ"
+    }
+  ],
+  "offline": true,
+  "requestsDuringOfflineExtractionAndApply": [],
+  "assistantLoadedAfterOfflineReload": true,
+  "inferenceAfterOfflineReload": "Review before applying · Firebase on_device",
+  "requestsDuringOfflineReloadAndExtraction": [
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    },
+    {
+      "method": "GET",
+      "origin": "http://127.0.0.1:4179"
+    }
+  ],
+  "externalPageRequestsWhileOffline": 0
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f1" />
+    <title>Freso · Harvest planner</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23234d35'/%3E%3Cpath d='M7 24Q7 7 25 6Q25 23 7 24Z' fill='%23c8dc83'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "firebase/app": "./vendor/firebase-app.js",
+          "firebase/ai": "./vendor/firebase-ai.js",
+          "firebase/app-check": "./vendor/firebase-app-check.js",
+          "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js": "./vendor/firebase-app.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="top wrap">
+        <a href="#plan" class="brand" aria-label="Freso"
+          ><i aria-hidden="true"></i>freso<span>.</span></a
+        >
+        <nav aria-label="Workspace">
+          <a href="#plan" data-en="Sale planner" data-hi="बिक्री योजना"
+            >Sale planner</a
+          ><a href="#farm" data-en="Farm log" data-hi="खेत डायरी">Farm log</a
+          ><a href="#assistant" data-en="AI assistant" data-hi="AI सहायक"
+            >AI assistant</a
+          >
+        </nav>
+        <div class="bar-tools">
+          <span id="net"></span><button class="lang" id="lang">हिन्दी</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="plan" class="view">
+        <div class="hero">
+          <div class="heroText">
+            <div
+              class="over"
+              data-en="Uttar Pradesh · Harvest sales"
+              data-hi="उत्तर प्रदेश · फसल बिक्री"
+            >
+              Uttar Pradesh · Harvest sales
+            </div>
+            <h1 data-en="Where should I sell?" data-hi="फसल कहाँ बेचूँ?">
+              Where should I sell?
+            </h1>
+            <p
+              data-en="Compare what you could take home from a mandi trip or a buyer collecting at your farm."
+              data-hi="मंडी ले जाने और खेत से खरीदार को बेचने पर मिलने वाली रकम की तुलना करें।"
+            ></p>
+          </div>
+          <div
+            class="heroPhoto"
+            role="img"
+            aria-label="Ripening tomatoes on the vine"
+          ></div>
+        </div>
+        <div class="workspace">
+          <section class="card inputs">
+            <div class="sectionhead">
+              <span
+                class="over"
+                data-en="Your harvest"
+                data-hi="आपकी फसल"
+              ></span
+              ><a
+                href="#assistant"
+                data-en="Use a field note ↗"
+                data-hi="नोट से भरें ↗"
+              ></a>
+            </div>
+            <h2 data-en="Plan this lot" data-hi="खेप की योजना"></h2>
+            <label
+              ><span data-en="Crop and grade" data-hi="फसल और ग्रेड"></span
+              ><select id="group"></select
+            ></label>
+            <div class="grid2">
+              <label
+                ><span
+                  data-en="Harvest weight (kg)"
+                  data-hi="फसल का वज़न (किलो)"
+                ></span
+                ><input
+                  id="kg"
+                  type="number"
+                  step="any"
+                  min="0.01"
+                  value="500" /></label
+              ><label
+                ><span data-en="Pickup date" data-hi="उठान की तारीख"></span
+                ><input id="pickup" type="date"
+              /></label>
+            </div>
+            <label
+              ><span
+                data-en="Buyer’s pickup offer (₹/kg, optional)"
+                data-hi="खेत से उठान का भाव (₹/किलो, वैकल्पिक)"
+              ></span
+              ><input
+                id="buyer"
+                type="number"
+                step="any"
+                min="0"
+                placeholder="₹ / kg"
+            /></label>
+            <p
+              class="sub"
+              data-en="Starting weight and trip costs are editable examples. Enter the figures for your own lot."
+              data-hi="शुरुआती वज़न और यात्रा खर्च उदाहरण हैं। अपनी खेप के सही आँकड़े भरें।"
+            ></p>
+            <h3 data-en="Compare two mandis" data-hi="दो मंडियों की तुलना"></h3>
+            <div id="routes"></div>
+          </section>
+          <div class="results">
+            <section class="outcome">
+              <div
+                class="over"
+                data-en="Estimated take-home"
+                data-hi="अनुमानित शुद्ध रकम"
+              ></div>
+              <output id="netvalue">…</output>
+              <div id="winner"></div>
+              <div id="bars"></div>
+              <p id="basis"></p>
+            </section>
+            <section class="card">
+              <div class="sectionhead">
+                <div
+                  class="over"
+                  data-en="Farmer to buyer"
+                  data-hi="किसान से खरीदार"
+                ></div>
+              </div>
+              <h2
+                data-en="Prepare a lot card"
+                data-hi="खेप का कार्ड बनाएँ"
+              ></h2>
+              <p
+                class="muted"
+                data-en="Share your crop, available weight, and pickup date with a buyer or FPO. Your expenses stay private."
+                data-hi="खरीदार या FPO को फसल, उपलब्ध वज़न और उठान की तारीख दें। आपका खर्च निजी रहेगा।"
+              ></p>
+              <button
+                class="primary"
+                id="lot"
+                data-en="Preview lot card"
+                data-hi="खेप का कार्ड देखें"
+              ></button>
+            </section>
+          </div>
+        </div>
+        <section class="card breakdown">
+          <h2 data-en="How the options compare" data-hi="रकम की तुलना"></h2>
+          <div id="breakdown"></div>
+          <p id="threshold" class="muted"></p>
+          <details>
+            <summary
+              data-en="Market prices and sources"
+              data-hi="मंडी भाव और स्रोत"
+            ></summary>
+            <div id="sources"></div><button class="secondary" id="refreshRates" data-en="Check for newer mandi prices" data-hi="नए मंडी भाव देखें"></button><p id="rateStatus" role="status"></p>
+          </details>
+          <div class="save">
+            <label
+              ><span
+                data-en="Save this plan to a plot"
+                data-hi="योजना इस खेत में सहेजें"
+              ></span
+              ><select id="plot"></select></label
+            ><button
+              class="secondary"
+              id="save"
+              data-en="Save plan"
+              data-hi="योजना सहेजें"
+            ></button
+            ><a href="#farm" data-en="Add a plot" data-hi="खेत जोड़ें"></a>
+          </div>
+          <p id="saveStatus" role="status"></p>
+        </section>
+      </section>
+      <section id="farm" class="view" hidden>
+        <div class="pageHeading">
+          <div
+            class="over"
+            data-en="Your workspace"
+            data-hi="आपका कार्यक्षेत्र"
+          ></div>
+          <h1 data-en="Farm log" data-hi="खेत डायरी"></h1>
+        </div>
+        <div id="journal"></div>
+      </section>
+      <section id="assistant" class="view" hidden>
+        <div class="pageHeading">
+          <div class="over" data-en="Harvest support" data-hi="फसल सहायक"></div>
+          <h1 data-en="Field assistant" data-hi="खेत सहायक"></h1>
+        </div>
+        <div id="ai"></div>
+      </section>
+      <p role="alert" id="problem"></p>
+    </main>
+    <footer class="wrap">
+      <span>Freso</span
+      ><span
+        data-en="Farmer workspace · Uttar Pradesh pilot"
+        data-hi="किसान कार्यक्षेत्र · उत्तर प्रदेश पायलट"
+      ></span>
+    </footer>
+    <dialog id="cardDialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <div class="over">FRESO</div>
+      <h2 data-en="Available harvest" data-hi="उपलब्ध फसल"></h2>
+      <label
+        ><span
+          data-en="Pickup village (optional)"
+          data-hi="उठान का गाँव (वैकल्पिक)"
+        ></span
+        ><input id="village" maxlength="90"
+      /></label>
+      <label
+        ><span
+          data-en="Quality or packing note (optional)"
+          data-hi="गुणवत्ता या पैकिंग का विवरण (वैकल्पिक)"
+        ></span
+        ><input id="gradeNote" maxlength="150"
+      /></label>
+      <label
+        ><span
+          data-en="Your asking price (₹/kg, optional)"
+          data-hi="आपका माँगा हुआ भाव (₹/किलो, वैकल्पिक)"
+        ></span
+        ><input id="ask" type="number" min="0.01" step="any"
+      /></label>
+      <pre id="lotText"></pre>
+      <button
+        id="copy"
+        class="primary"
+        data-en="Copy for sharing"
+        data-hi="साझा करने के लिए कॉपी करें"
+      ></button>
+      <p role="status" id="copyStatus"></p>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+.firebase/
+.firebaserc
+__pycache__/
+*.py[cod]
+node_modules/
+local-cloud.json
+*service-account*.json
+*.pem
+*.p12
