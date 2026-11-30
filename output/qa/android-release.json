@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "tag": "android-v1.0.0",
+  "package": "app.freso.field",
+  "testedOn": "Android 15 arm64 emulator",
+  "date": "2026-11-30",
+  "apkSha256": "9c3251f3d611835b2636aa4c186af094edc2073a6920f094ca938abc7e7c2988",
+  "publicDownloadMatchedInstalledApk": true,
+  "offline": {
+    "defaultNetwork": false,
+    "coldStart": true,
+    "languageTested": ["English", "Hindi"],
+    "harvest": {"crop": "Potato", "kg": 275},
+    "marketEstimatesInr": {"Barabanki APMC": 1006.10, "Safdarganj APMC": 950.50},
+    "harvestAndPlanSurvivedUpdateAndRestart": true,
+    "screenshot": "android-release-offline-planner-hi.png"
+  },
+  "assistant": {
+    "nativeDeviceInference": "Emulator reported unavailable. Positive Android inference requires a supported physical phone.",
+    "cloudRoute": "APK to public web assistant in Android Chrome after reconnection",
+    "source": "in_cloud",
+    "status": "Draft ready · Firebase in_cloud",
+    "buyerDraft": "Hello, I have 275 kg of Potato available to sell. What price per kg can you offer? How much of this lot could you buy?"
+  }
+}
