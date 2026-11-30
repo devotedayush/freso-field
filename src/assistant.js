@@ -150,13 +150,14 @@ async function localCloudOptions() {
 async function hostedCloudOptions() {
   try {
     const manifest = new URL('../hosted-cloud.json', import.meta.url);
-    const { projectId, recaptchaSiteKey, cloudModel } = await readCloudConfig(manifest) ?? {};
+    const hosted = await readCloudConfig(manifest) ?? {};
+    const { projectId, recaptchaSiteKey, cloudModel } = hosted;
     if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId ?? '') || typeof recaptchaSiteKey !== 'string' || !recaptchaSiteKey) return null;
     const hosting = new URL('https://' + projectId + '.web.app');
     const alternate = new URL('https://' + projectId + '.firebaseapp.com');
     const sameOrigin = [hosting.origin, alternate.origin].includes(location.origin);
     const configUrl = new URL('/__/firebase/init.json', sameOrigin ? location.origin : hosting);
-    const firebaseConfig = await readCloudConfig(configUrl, sameOrigin ? 'same-origin' : 'cors');
+    const firebaseConfig = hosted.firebaseConfig ?? await readCloudConfig(configUrl, sameOrigin ? 'same-origin' : 'cors');
     if (firebaseConfig?.projectId === projectId && firebaseConfig.appId && firebaseConfig.apiKey) {
       return { firebaseConfig, recaptchaSiteKey, cloudModel };
     }

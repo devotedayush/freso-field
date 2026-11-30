@@ -16,6 +16,8 @@ jobs:
       - run: npm test
       - name: Prepare browser application
         env:
+          FRESO_FIREBASE_WEB_APP_ID: ${{ vars.FRESO_FIREBASE_WEB_APP_ID }}
+          FRESO_FIREBASE_WEB_API_KEY: ${{ secrets.FRESO_FIREBASE_WEB_API_KEY }}
           FRESO_HOSTED_PROJECT: ${{ vars.FRESO_HOSTED_PROJECT }}
           FRESO_RECAPTCHA_SITE_KEY: ${{ vars.FRESO_RECAPTCHA_SITE_KEY }}
         run: python3 -B scripts/prepare_static.py public-site
