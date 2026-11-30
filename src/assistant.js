@@ -120,16 +120,9 @@ function urlLink(text, url) {
 }
 
 async function cloudOptions(settings, local) {
-  if (local && !Object.values(settings).some(Boolean)) {
-    try {
-      const response = await fetch('/__freso/project', { mode: 'same-origin', credentials: 'omit', redirect: 'error', cache: 'no-store' });
-      if (response.ok) {
-        const { configured, firebaseConfig, cloudModel } = await response.json();
-        if (configured && firebaseConfig?.projectId && firebaseConfig.appId && firebaseConfig.apiKey) {
-          return { firebaseConfig, cloudModel, localAttestation: true };
-        }
-      }
-    } catch { /* Static hosting uses manual settings. */ }
+  if (!Object.values(settings).some(Boolean)) {
+    const options = local ? await localCloudOptions() : await hostedCloudOptions();
+    if (options) return options;
   }
   if (!settings.projectId || !settings.appId || !settings.apiKey || !(settings.recaptchaSiteKey || (local && settings.debugAppCheck))) return null;
   return {
@@ -137,6 +130,38 @@ async function cloudOptions(settings, local) {
     recaptchaSiteKey: settings.recaptchaSiteKey, cloudModel: settings.cloudModel || undefined,
     debugAppCheck: local ? settings.debugAppCheck : undefined,
   };
+}
+
+async function readCloudConfig(url, mode = 'same-origin') {
+  const response = await fetch(url, { mode, credentials: 'omit', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(5000) });
+  return response.ok ? response.json() : null;
+}
+
+async function localCloudOptions() {
+  try {
+    const { configured, firebaseConfig, cloudModel } = await readCloudConfig('/__freso/project') ?? {};
+    if (configured && firebaseConfig?.projectId && firebaseConfig.appId && firebaseConfig.apiKey) {
+      return { firebaseConfig, cloudModel, localAttestation: true };
+    }
+  } catch { /* A plain local static server can still use manual settings. */ }
+  return null;
+}
+
+async function hostedCloudOptions() {
+  try {
+    const manifest = new URL('../hosted-cloud.json', import.meta.url);
+    const { projectId, recaptchaSiteKey, cloudModel } = await readCloudConfig(manifest) ?? {};
+    if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId ?? '') || typeof recaptchaSiteKey !== 'string' || !recaptchaSiteKey) return null;
+    const hosting = new URL('https://' + projectId + '.web.app');
+    const alternate = new URL('https://' + projectId + '.firebaseapp.com');
+    const sameOrigin = [hosting.origin, alternate.origin].includes(location.origin);
+    const configUrl = new URL('/__/firebase/init.json', sameOrigin ? location.origin : hosting);
+    const firebaseConfig = await readCloudConfig(configUrl, sameOrigin ? 'same-origin' : 'cors');
+    if (firebaseConfig?.projectId === projectId && firebaseConfig.appId && firebaseConfig.apiKey) {
+      return { firebaseConfig, recaptchaSiteKey, cloudModel };
+    }
+  } catch { /* The planner remains available without hosted cloud configuration. */ }
+  return null;
 }
 
 /** All manual settings and generated drafts live in memory for this mount only. */

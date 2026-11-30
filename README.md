@@ -2,7 +2,16 @@
 
 An English and Hindi harvest-sale planner for farmers in central Uttar Pradesh. Compare two mandis and a buyer’s optional pickup offer, record work on a plot, and prepare a lot card to share with a buyer or farmer producer organization.
 
-## Open the app
+[Open the public app](https://devotedayush.github.io/freso-field/)
+
+## Try the hybrid flow
+
+1. Open **AI assistant → Prepare device model** on a supported desktop Chrome installation while online. The verified Chrome 158 profile had the Prompt API and Gemma 4 for built-in AI flags enabled. Wait for the model and the application to finish loading before going offline. [Chrome device requirements](https://developer.chrome.com/docs/ai/get-started) · [Firebase web setup](https://firebase.google.com/docs/ai-logic/hybrid/web/get-started)
+2. Disconnect, enter **मेरे खेत में २७५ किलो आलू तैयार हैं।** and select **Read harvest note**. Review **Potato · 275 kg** and the quoted evidence, then select **Use in planner**. The result displays Firebase's actual `on_device` inference source.
+3. Compare two mandis for this lot. Edit freight, expected loss and the optional pickup offer. The net figures and break-even price are calculated on the device.
+4. Reconnect, return to **AI assistant**, and select **Draft with Firebase cloud**. A successful App Check-protected generation displays `in_cloud`. Review the buyer enquiry before copying it.
+
+## Open the app locally
 
 Run `npm start` (or `python3 -B scripts/serve_local.py`) from this folder and open [Freso Field](http://127.0.0.1:4179/). Python 3 serves the app. The browser SDK, market data, and illustration photo are included. No dependency install is required. Keep the same browser profile and URL to recover your farm log. On macOS, the accompanying `Open Freso.command` launcher opens a dedicated Chrome profile. On a new machine, enable the organizer’s Nano 4 flags and download the model before disconnecting.
 

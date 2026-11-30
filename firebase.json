@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "public": ".firebase/public",
+    "predeploy": "python3 scripts/prepare_static.py .firebase/public",
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        ]
+      },
+      {
+        "source": "@(index.html|sw.js|hosted-cloud.json)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  }
+}

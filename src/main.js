@@ -398,7 +398,10 @@ async function boot() {
   data = await response.json();
   bundledGroups=groupsFor(data); groups=[...bundledGroups];
   try{const cached=JSON.parse(localStorage.getItem(localPricesKey));const newer=recentGroups(cached);if(newer.length)mergeSnapshot(newer);}catch{}
-  $("refreshRates").onclick=refreshRates;
+  const localRates = ["localhost", "127.0.0.1"].includes(location.hostname);
+  $("refreshRates").hidden = !localRates;
+  $("hostedRates").hidden = localRates;
+  if (localRates) $("refreshRates").onclick = refreshRates;
   group =
     groups.find((g) => g.key === draft.group) ??
     groups.find((g) => g.crop === "Tomato") ??
