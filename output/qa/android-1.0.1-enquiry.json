@@ -13,9 +13,9 @@
   },
   "upgrade": {
     "from": "1.0.0 release (code 1)",
-    "path": "1.0.0 to 1.0.1 candidate, then replacement with final signed 1.0.1",
+    "to": "final 1.0.1 release (code 2), installed with adb install -r",
     "keptHindiAndHarvest": true,
-    "savedPlot": "Demo test field",
+    "savedPlot": "Direct upgrade field",
     "crop": "Potato",
     "kg": 327
   },
